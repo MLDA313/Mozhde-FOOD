@@ -40,19 +40,41 @@ body::before{
   content:"";
   position:fixed;
   inset:0;
-  z-index:-2;
+  z-index:-3;
   background:
-    radial-gradient(ellipse 75% 55% at 10% 5%,rgba(168,46,67,.07),transparent 60%),
-    radial-gradient(ellipse 65% 50% at 90% 10%,rgba(194,149,82,.10),transparent 60%),
-    radial-gradient(ellipse 60% 60% at 50% 100%,rgba(168,46,67,.05),transparent 65%),
-    linear-gradient(180deg,#fdfbf8,#f7f1ea 55%,#fdfbf8);
+    radial-gradient(ellipse 75% 55% at 10% 5%,rgba(168,46,67,.09),transparent 60%),
+    radial-gradient(ellipse 65% 50% at 90% 10%,rgba(194,149,82,.13),transparent 60%),
+    radial-gradient(ellipse 60% 60% at 50% 100%,rgba(168,46,67,.06),transparent 65%),
+    linear-gradient(180deg,#fdfbf8,#f6efe7 55%,#fdfbf8);
+}
+.bg-ambient{
+  position:fixed;inset:-18%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(circle at 22% 28%,rgba(209,73,97,.12),transparent 36%),
+    radial-gradient(circle at 78% 24%,rgba(194,149,82,.16),transparent 38%),
+    radial-gradient(circle at 55% 78%,rgba(229,195,138,.12),transparent 42%);
+  filter:blur(34px);
+  animation:ambientDrift 22s ease-in-out infinite alternate;
+}
+@keyframes ambientDrift{
+  0%{transform:translate3d(-2%, -1.5%, 0) scale(1) rotate(0deg)}
+  50%{transform:translate3d(2.5%, 2%, 0) scale(1.06) rotate(2deg)}
+  100%{transform:translate3d(-1.5%, 2.5%, 0) scale(1.03) rotate(-2deg)}
 }
 .bg-grid{
   position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(rgba(194,149,82,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(194,149,82,.07) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(194,149,82,.085) 1px,transparent 1px),linear-gradient(90deg,rgba(194,149,82,.085) 1px,transparent 1px);
   background-size:64px 64px;
-  mask-image:radial-gradient(ellipse at 50% 35%,#000 15%,transparent 75%);
-  -webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 15%,transparent 75%);
+  mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 78%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 78%);
+  animation:gridFlow 36s linear infinite;
+}
+@keyframes gridFlow{
+  0%{background-position:0 0,0 0}
+  100%{background-position:128px 128px,128px 128px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bg-ambient,.bg-grid{animation:none}
 }
 img,canvas,svg{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -511,7 +533,8 @@ footer a:hover{color:var(--wn)}
 </style>
 </head>
 <body>
-<div class="bg-grid"></div>
+<div class="bg-ambient" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
 <div class="topbar"><i class="fas fa-star"></i> تازه‌ترین محصولات پروتئینی با ارسال مستقیم و ثبت سفارش آنی در ایتا <i class="fas fa-star"></i></div>
 
 <header id="siteHeader">
