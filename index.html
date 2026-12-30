@@ -62,15 +62,6 @@ a{color:inherit;text-decoration:none}
 ::-webkit-scrollbar-track{background:var(--el)}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--wn),var(--gd));border-radius:10px}
 
-/* PRELOADER-START */
-#videoPreloader{position:fixed;inset:0;z-index:9999;background:#07090e;display:flex;align-items:center;justify-content:center;transition:opacity .55s ease,visibility .55s ease}
-#videoPreloader.hide{opacity:0;visibility:hidden;pointer-events:none}
-#videoPreloader video{width:100vw;height:100vh;max-width:none;max-height:none;object-fit:cover}
-.preloader-actions{position:fixed;bottom:26px;left:26px;display:flex;gap:10px;z-index:10000}
-#soundPreloader,#skipPreloader{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(8px);padding:10px 18px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-#soundPreloader:hover,#skipPreloader:hover{background:rgba(255,255,255,.28)}
-/* PRELOADER-END */
-
 .topbar{
   background:linear-gradient(90deg,#2c1419,#4a1c26,#2c1419);
   color:#fdf4e7;
@@ -520,16 +511,6 @@ footer a:hover{color:var(--wn)}
 </style>
 </head>
 <body>
-<!-- PRELOADER-START -->
-<div id="videoPreloader" aria-hidden="true">
-  <video id="preloaderVideo" src="1.mp4" autoplay muted playsinline preload="auto"></video>
-  <div class="preloader-actions">
-    <button id="soundPreloader" type="button"><i class="fas fa-volume-mute"></i> فعال کردن صدا</button>
-    <button id="skipPreloader" type="button">رد شدن</button>
-  </div>
-</div>
-<!-- PRELOADER-END -->
-
 <div class="bg-grid"></div>
 <div class="topbar"><i class="fas fa-star"></i> تازه‌ترین محصولات پروتئینی با ارسال مستقیم و ثبت سفارش آنی در ایتا <i class="fas fa-star"></i></div>
 
@@ -786,7 +767,10 @@ const products=[
   {id:11,name:"همبرگر کلاسیک",category:"همبرگر",price:225000,stock:15,unit:"۴ عددی",desc:"همبرگر کلاسیک",tag:"",img:"11.png",meat:73,fat:15,other:12,protein:16,cal:300,composition:["گوشت گوساله ۷۳٪","چربی ۱۵٪","ادویه","پیاز"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۳",exp:"۱۴۰۵/۱۲/۱۱"},
   {id:12,name:"ناگت مرغ تند",category:"ناگت",price:195000,stock:11,unit:"۵۰۰ گرم",desc:"ناگت مرغ با طعم تند",tag:"تند",img:"12.png",meat:62,fat:13,other:25,protein:14,cal:275,composition:["گوشت مرغ ۶۲٪","سوخاری تند","چربی ۱۳٪","فلفل قرمز"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۷",exp:"۱۴۰۵/۱۲/۱۵"},
   {id:15,name:"سوسیس پپرونی",category:"سوسیس",price:235000,stock:13,unit:"۵۰۰ گرم",desc:"سوسیس پپرونی تند",tag:"",img:"15.png",meat:76,fat:17,other:7,protein:16,cal:300,composition:["گوشت گوساله ۷۶٪","چربی ۱۷٪","فلفل قرمز","ادویه دودی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۹",exp:"۱۴۰۵/۱۲/۰۷"},
-  {id:16,name:"ژامبون مرغ",category:"کالباس و ژامبون",price:215000,stock:16,unit:"۵۰۰ گرم",desc:"ژامبون مرغ تازه",tag:"",img:"16.png",meat:85,fat:6,other:9,protein:18,cal:180,composition:["گوشت مرغ ۸۵٪","چربی ۶٪","ادویه","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۷",exp:"۱۴۰۵/۱۲/۰۵"}
+  {id:16,name:"ژامبون مرغ",category:"کالباس و ژامبون",price:215000,stock:16,unit:"۵۰۰ گرم",desc:"ژامبون مرغ تازه",tag:"",img:"16.png",meat:85,fat:6,other:9,protein:18,cal:180,composition:["گوشت مرغ ۸۵٪","چربی ۶٪","ادویه","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۷",exp:"۱۴۰۵/۱۲/۰۵"},
+  {id:19,name:"کالباس پپرونی",category:"کالباس و ژامبون",price:275000,stock:10,unit:"۵۰۰ گرم",desc:"کالباس پپرونی تند و معطر با ادویه ویژه",tag:"جدید",img:"19.png",meat:82,fat:13,other:5,protein:18,cal:265,composition:["گوشت گوساله ۸۲٪","چربی ۱۳٪","فلفل قرمز","ادویه دودی","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۵",exp:"۱۴۰۵/۱۲/۲۳"},
+  {id:20,name:"مارتادلا",category:"کالباس و ژامبون",price:295000,stock:9,unit:"۵۰۰ گرم",desc:"مارتادلا ایتالیایی لطیف و خوش‌عطر",tag:"منتخب",img:"20.png",meat:84,fat:11,other:5,protein:19,cal:250,composition:["گوشت گوساله و مرغ ۸۴٪","چربی ۱۱٪","فلفل سیاه","ادویه ایتالیایی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۶",exp:"۱۴۰۵/۱۲/۲۴"},
+  {id:21,name:"ژامبون بوقلمون",category:"کالباس و ژامبون",price:305000,stock:12,unit:"۵۰۰ گرم",desc:"ژامبون بوقلمون کم‌چرب و پروتئینی",tag:"ویژه",img:"21.png",meat:90,fat:5,other:5,protein:21,cal:175,composition:["گوشت بوقلمون ۹۰٪","چربی ۵٪","ادویه طبیعی","نمک دریا"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۷",exp:"۱۴۰۵/۱۲/۲۵"}
 ];
 
 let cart={}, selectedCategory="همه", sortMode="default", lastOrderText="";
@@ -935,10 +919,13 @@ const texSausage=()=>makeTex((ctx,s)=>{ctx.fillStyle="#9b3a2b";ctx.fillRect(0,0,
 const texPatty=()=>makeTex((ctx,s)=>{ctx.fillStyle="#5b2a1e";ctx.fillRect(0,0,s,s);for(let i=0;i<160;i++){ctx.fillStyle=`rgba(120,60,40,${0.3+Math.random()*0.4})`;ctx.beginPath();ctx.arc(Math.random()*s,Math.random()*s,1+Math.random()*4,0,Math.PI*2);ctx.fill()}ctx.strokeStyle="rgba(25,10,8,.5)";ctx.lineWidth=4;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,i*s/5);ctx.lineTo(s,i*s/5+20);ctx.stroke()}});
 const texBun=()=>makeTex((ctx,s)=>{ctx.fillStyle="#e2ac68";ctx.fillRect(0,0,s,s);for(let i=0;i<45;i++){ctx.fillStyle="#fff3d6";ctx.beginPath();ctx.ellipse(Math.random()*s,Math.random()*s,4,2,Math.random()*3,0,Math.PI*2);ctx.fill()}});
 const texBacon=()=>makeTex((ctx,s)=>{ctx.fillStyle="#b05244";ctx.fillRect(0,0,s,s);ctx.strokeStyle="rgba(255,236,215,.85)";ctx.lineWidth=14;for(let i=0;i<6;i++){ctx.beginPath();for(let x=0;x<=s;x+=10){ctx.lineTo(x,(i+0.5)*s/6+Math.sin(x/25+i)*8)}ctx.stroke()}});
+const texPepperoni=()=>makeTex((ctx,s)=>{ctx.fillStyle="#9e2a2b";ctx.fillRect(0,0,s,s);for(let i=0;i<90;i++){ctx.fillStyle=`rgba(255,225,190,${0.25+Math.random()*0.3})`;ctx.beginPath();ctx.arc(Math.random()*s,Math.random()*s,2+Math.random()*4,0,Math.PI*2);ctx.fill()}for(let i=0;i<35;i++){ctx.fillStyle="#240b0b";ctx.beginPath();ctx.arc(Math.random()*s,Math.random()*s,1.5+Math.random()*2.5,0,Math.PI*2);ctx.fill()}});
+const texMortadella=()=>makeTex((ctx,s)=>{ctx.fillStyle="#df9ea3";ctx.fillRect(0,0,s,s);for(let i=0;i<70;i++){ctx.fillStyle="rgba(255,244,244,.65)";ctx.beginPath();ctx.arc(Math.random()*s,Math.random()*s,2+Math.random()*4,0,Math.PI*2);ctx.fill()}for(let i=0;i<22;i++){ctx.fillStyle="#6e9e56";ctx.beginPath();ctx.arc(Math.random()*s,Math.random()*s,2.5+Math.random()*3,0,Math.PI*2);ctx.fill()}});
+const texTurkeyHam=()=>makeTex((ctx,s)=>{ctx.fillStyle="#c58b7d";ctx.fillRect(0,0,s,s);ctx.strokeStyle="rgba(255,240,234,.55)";ctx.lineWidth=6;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,i*s/5+12);ctx.lineTo(s,i*s/5+28);ctx.stroke()}});
 const texNugget=()=>makeTex((ctx,s)=>{ctx.fillStyle="#d08f3d";ctx.fillRect(0,0,s,s);for(let i=0;i<260;i++){ctx.fillStyle=`rgba(245,195,110,${0.35+Math.random()*0.4})`;ctx.beginPath();ctx.arc(Math.random()*s,Math.random()*s,1+Math.random()*4,0,Math.PI*2);ctx.fill()}});
 
 function buildProductObject(product){
-  const g=new THREE.Group(), cat=product.category||"";
+  const g=new THREE.Group(), cat=product.category||"", name=product.name||"";
   if(cat.includes("سوسیس")){
     const m=new THREE.MeshStandardMaterial({map:texSausage(),roughness:.45,metalness:.05});
     const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-2,0,0),new THREE.Vector3(-1,0.5,0.2),new THREE.Vector3(0,0.65,0),new THREE.Vector3(1,0.5,-0.2),new THREE.Vector3(2,0,0)]);
@@ -955,6 +942,21 @@ function buildProductObject(product){
     for(let i=0;i<10;i++){const a=(i/10)*Math.PI*2;const lf=new THREE.Mesh(new THREE.SphereGeometry(0.36,10,6),lettuce);lf.scale.set(1,0.32,1);lf.position.set(Math.cos(a)*1.2,-0.15,Math.sin(a)*1.2);g.add(lf)}
     const b2=new THREE.Mesh(new THREE.SphereGeometry(1.5,36,18,0,Math.PI*2,0,Math.PI/2),bun);b2.position.y=0.05;b2.scale.y=0.72;g.add(b2);
     g.scale.set(0.85,0.85,0.85);
+  }else if(name.includes("پپرونی")){
+    const m=new THREE.MeshStandardMaterial({map:texPepperoni(),roughness:.48,side:THREE.DoubleSide});
+    for(let i=0;i<5;i++){const sl=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.45,0.12,32),m);sl.position.set(0,-0.45+i*0.24,0);sl.rotation.z=(i%2===0?1:-1)*0.04;sl.rotation.x=(i%3===0?1:-1)*0.03;g.add(sl)}
+  }else if(name.includes("مارتادلا")){
+    const m=new THREE.MeshStandardMaterial({map:texMortadella(),roughness:.52,side:THREE.DoubleSide});
+    const rim=new THREE.MeshStandardMaterial({color:0xb84a56,roughness:.65});
+    for(let i=0;i<4;i++){
+      const sl=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.62,0.15,36),m);
+      sl.position.set(0,-0.4+i*0.28,0);sl.rotation.z=(i%2===0?1:-1)*0.03;g.add(sl);
+      const casing=new THREE.Mesh(new THREE.TorusGeometry(1.62,0.05,10,36),rim);
+      casing.rotation.x=Math.PI/2;casing.position.set(0,-0.4+i*0.28,0);g.add(casing);
+    }
+  }else if(name.includes("بوقلمون")){
+    const m=new THREE.MeshStandardMaterial({map:texTurkeyHam(),roughness:.58,side:THREE.DoubleSide});
+    for(let i=0;i<5;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(3.0,0.13,1.85,14,1,4),m);sl.position.set(0,-0.45+i*0.24,0);sl.rotation.z=i%2===0?0.04:-0.04;g.add(sl)}
   }else if(cat.includes("کالباس")||cat.includes("ژامبون")){
     const m=new THREE.MeshStandardMaterial({map:texBacon(),roughness:.55,side:THREE.DoubleSide});
     for(let i=0;i<5;i++){const sl=new THREE.Mesh(new THREE.BoxGeometry(3.1,0.12,1.6,14,1,4),m);sl.position.set(0,-0.45+i*0.23,0);sl.rotation.z=i%2===0?0.05:-0.04;g.add(sl)}
@@ -1128,35 +1130,6 @@ renderShowcase();
 buildProductsDOM();
 applyFilter();
 renderCart();
-
-/* PRELOADER-START */
-(function(){
-  const box=document.getElementById("videoPreloader");
-  const vid=document.getElementById("preloaderVideo");
-  const sound=document.getElementById("soundPreloader");
-  const skip=document.getElementById("skipPreloader");
-  if(!box||!vid)return;
-  let done=false;
-  const closePreloader=()=>{
-    if(done)return;done=true;
-    box.classList.add("hide");
-    setTimeout(()=>box.remove(),600);
-  };
-  if(sound){
-    sound.addEventListener("click",()=>{
-      vid.muted=false;
-      vid.volume=1;
-      vid.play().catch(()=>{});
-      sound.innerHTML='<i class="fas fa-volume-up"></i> صدا فعال است';
-    });
-  }
-  vid.addEventListener("ended",closePreloader,{once:true});
-  vid.addEventListener("error",closePreloader,{once:true});
-  if(skip)skip.addEventListener("click",closePreloader,{once:true});
-  vid.play().catch(()=>{});
-  setTimeout(closePreloader,10500);
-})();
-/* PRELOADER-END */
 </script>
 </body>
 </html>
