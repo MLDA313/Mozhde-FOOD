@@ -45,9 +45,20 @@ jobs:
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
             <title>${APP_NAME}</title>
-            <script>location.replace("${SITE_URL}");</script>
+            <style>
+              body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2c1419;color:#fdf4e7;font-family:sans-serif;text-align:center}
+              .box{padding:24px}
+              h1{margin:0 0 8px;font-size:22px;color:#e5c38a}
+              p{margin:0;opacity:.85;font-size:13px}
+            </style>
           </head>
-          <body></body>
+          <body>
+            <div class="box">
+              <h1>${APP_NAME}</h1>
+              <p>در حال اتصال به فروشگاه...</p>
+            </div>
+            <script>location.replace("${SITE_URL}");</script>
+          </body>
           </html>
           EOF
 
@@ -60,12 +71,20 @@ jobs:
             const fs = require("fs");
             const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
             cfg.server = { url: process.env.SITE_URL, cleartext: false };
+            cfg.plugins = {
+              SplashScreen: {
+                launchShowDuration: 1800,
+                launchAutoHide: true,
+                backgroundColor: "#2c1419",
+                showSpinner: false
+              }
+            };
             fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
           ' SITE_URL="${SITE_URL}"
 
           npx cap sync android
 
-      - name: Apply logo.png as Android launcher icon (if present)
+      - name: Apply logo.png as Android launcher icon & splash (if present)
         run: |
           if [ -f "logo.png" ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
@@ -84,12 +103,47 @@ jobs:
                 convert "logo.png" -resize "${sz}x${sz}!" "android/app/src/main/res/${dir}/ic_launcher_round.png"
                 convert "logo.png" -resize "${sz}x${sz}!" "android/app/src/main/res/${dir}/ic_launcher_foreground.png"
               done
+
+              mkdir -p "android/app/src/main/res/drawable"
+              convert -size 1080x1920 xc:"#2c1419" \
+                \( "logo.png" -resize 360x360 \) -gravity center -composite \
+                "android/app/src/main/res/drawable/splash.png"
             fi
           fi
 
-      - name: Open eitaa.com links externally in MainActivity
+      - name: Add offline fallback page & eitaa external handling
         run: |
+          SITE_URL="${{ inputs.site_url }}"
           PKG_ID="${{ inputs.package_id }}"
+
+          mkdir -p android/app/src/main/assets
+          cat > android/app/src/main/assets/offline.html <<EOF
+          <!doctype html>
+          <html lang="fa" dir="rtl">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <title>عدم اتصال - Mozhde-FOOD</title>
+            <style>
+              body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#2c1419,#4a1c26);color:#fdf4e7;font-family:Vazirmatn,Tahoma,sans-serif;text-align:center}
+              .card{max-width:420px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(229,195,138,.35);border-radius:24px;padding:28px 22px;backdrop-filter:blur(10px)}
+              h1{margin:0 0 10px;font-size:22px;color:#e5c38a}
+              p{margin:0 0 18px;font-size:13.5px;line-height:1.9;color:#f3e7d8}
+              .btn{display:inline-block;width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#c29552,#e5c38a);color:#2b1c0e;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:14px}
+              .link{display:inline-block;margin-top:10px;color:#e5c38a;font-size:12.5px;text-decoration:none}
+            </style>
+          </head>
+          <body>
+            <div class="card">
+              <h1>اتصال اینترنت برقرار نیست</h1>
+              <p>برای مشاهده جدیدترین محصولات و ثبت سفارش در Mozhde-FOOD، اینترنت خود را بررسی کنید و دوباره تلاش نمایید.</p>
+              <button class="btn" onclick="location.replace('${SITE_URL}')">تلاش مجدد</button>
+              <a class="link" href="https://eitaa.com/Mozhde_L">ارتباط مستقیم با پشتیبانی در ایتا</a>
+            </div>
+          </body>
+          </html>
+          EOF
+
           MAIN_JAVA=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
           if [ -n "$MAIN_JAVA" ]; then
             cat > "$MAIN_JAVA" <<EOF
@@ -98,16 +152,18 @@ jobs:
           import android.content.Intent;
           import android.net.Uri;
           import android.os.Bundle;
+          import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
           import android.webkit.WebView;
           import com.getcapacitor.BridgeActivity;
           import com.getcapacitor.BridgeWebViewClient;
 
           public class MainActivity extends BridgeActivity {
+            private static final String OFFLINE_URL = "file:///android_asset/offline.html";
+
             @Override
             public void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
-              registerBridgePlugin(null);
               if (this.bridge != null && this.bridge.getWebView() != null) {
                 this.bridge.getWebView().setWebViewClient(new BridgeWebViewClient(this.bridge) {
                   @Override
@@ -115,11 +171,18 @@ jobs:
                     Uri uri = request.getUrl();
                     String host = uri.getHost() != null ? uri.getHost().toLowerCase() : "";
                     if (host.contains("eitaa.com") || host.contains("eita.ir")) {
-                      Intent intent = new Intent(Intent.ACTION_VIEW, uri);
-                      startActivity(intent);
+                      startActivity(new Intent(Intent.ACTION_VIEW, uri));
                       return true;
                     }
                     return super.shouldOverrideUrlLoading(view, request);
+                  }
+
+                  @Override
+                  public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                    super.onReceivedError(view, request, error);
+                    if (request.isForMainFrame()) {
+                      view.loadUrl(OFFLINE_URL);
+                    }
                   }
                 });
               }
