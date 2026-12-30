@@ -110,9 +110,10 @@ jobs:
             fi
           fi
 
-      - name: Theme status & navigation bars + offline page + eitaa intent
+      - name: Theme status & navigation bars + rich offline page + eitaa intent
         env:
           SITE_URL: ${{ inputs.site_url }}
+          APP_NAME: ${{ inputs.app_name }}
           PKG_ID: ${{ inputs.package_id }}
         run: |
           set -e
@@ -124,6 +125,9 @@ jobs:
               <item name="colorPrimary">#2c1419</item>
               <item name="colorPrimaryDark">#2c1419</item>
               <item name="colorAccent">#c29552</item>
+              <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+              <item name="android:windowTranslucentStatus">false</item>
+              <item name="android:windowTranslucentNavigation">false</item>
               <item name="android:statusBarColor">#2c1419</item>
               <item name="android:navigationBarColor">#2c1419</item>
               <item name="android:windowLightStatusBar">false</item>
@@ -142,23 +146,79 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>عدم اتصال - Mozhde FOOD</title>
+            <title>عدم اتصال - ${APP_NAME}</title>
             <style>
-              body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#2c1419,#4a1c26);color:#fdf4e7;font-family:sans-serif;text-align:center}
-              .card{max-width:400px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(229,195,138,.35);border-radius:24px;padding:28px 22px}
-              h2{margin:0 0 10px;color:#e5c38a;font-size:21px}
-              p{margin:0 0 18px;font-size:13px;line-height:1.9;color:#f3e7d8}
-              .btn{display:inline-block;width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#c29552,#e5c38a);color:#2b1c0e;font-weight:800;text-decoration:none}
-              .sub{display:inline-block;margin-top:12px;color:#e5c38a;font-size:12px;text-decoration:none}
+              :root{--bg1:#2c1419;--bg2:#4a1c26;--gold:#e5c38a;--gold2:#c29552;--ink:#fdf4e7}
+              *{box-sizing:border-box}
+              body{
+                margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
+                background:
+                  radial-gradient(circle at 20% 20%,rgba(194,149,82,.22),transparent 45%),
+                  radial-gradient(circle at 85% 80%,rgba(209,73,97,.22),transparent 48%),
+                  linear-gradient(155deg,var(--bg1),var(--bg2));
+                color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;text-align:center;
+              }
+              .card{
+                width:100%;max-width:420px;padding:30px 22px;border-radius:28px;
+                background:rgba(255,255,255,.07);border:1px solid rgba(229,195,138,.32);
+                box-shadow:0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(14px);
+              }
+              .badge{
+                display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+                background:rgba(194,149,82,.16);border:1px solid rgba(229,195,138,.35);
+                color:var(--gold);font-size:12px;font-weight:700;margin-bottom:16px;
+              }
+              .pulse{
+                width:8px;height:8px;border-radius:50%;background:#f97316;
+                box-shadow:0 0 0 0 rgba(249,115,22,.7);animation:pulse 1.8s infinite;
+              }
+              @keyframes pulse{
+                0%{box-shadow:0 0 0 0 rgba(249,115,22,.7)}
+                70%{box-shadow:0 0 0 10px rgba(249,115,22,0)}
+                100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}
+              }
+              h1{margin:0 0 10px;font-size:22px;font-weight:900;color:var(--gold)}
+              p{margin:0 0 20px;font-size:13.5px;line-height:1.95;color:rgba(253,244,231,.88)}
+              .btn{
+                display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+                padding:14px 18px;border-radius:14px;border:0;cursor:pointer;
+                background:linear-gradient(135deg,var(--gold2),var(--gold));
+                color:#241216;font-weight:900;font-size:14px;text-decoration:none;
+                box-shadow:0 12px 26px rgba(194,149,82,.28);transition:transform .2s;
+              }
+              .btn:active{transform:scale(.98)}
+              .meta{
+                margin-top:16px;padding-top:14px;border-top:1px dashed rgba(229,195,138,.25);
+                display:flex;flex-direction:column;gap:8px;font-size:12.5px;
+              }
+              .meta a{color:var(--gold);text-decoration:none;font-weight:700}
+              .status{font-size:12px;color:rgba(253,244,231,.72);margin-top:12px}
             </style>
           </head>
           <body>
             <div class="card">
-              <h2>اتصال اینترنت برقرار نیست</h2>
-              <p>برای دیدن محصولات و ثبت سفارش در Mozhde FOOD، اینترنت خود را وصل کنید و دوباره بزنید.</p>
-              <a class="btn" href="${SITE_URL}">تلاش مجدد</a>
-              <a class="sub" href="https://eitaa.com/Mozhde_L">پشتیبانی در ایتا</a>
+              <div class="badge"><span class="pulse"></span> وضعیت آفلاین</div>
+              <h1>اتصال اینترنت برقرار نیست</h1>
+              <p>برای مشاهده محصولات تازه، نمای سه‌بعدی و ثبت سفارش در <strong>${APP_NAME}</strong>، لطفاً اینترنت خود را متصل کنید.</p>
+              <button class="btn" id="retryBtn" type="button">تلاش مجدد برای اتصال</button>
+              <div class="status" id="statusText">در انتظار برقراری شبکه...</div>
+              <div class="meta">
+                <a href="https://eitaa.com/Mozhde_L">پشتیبانی و ثبت سفارش در ایتا (@Mozhde_L)</a>
+              </div>
             </div>
+            <script>
+              const target = "${SITE_URL}";
+              const statusEl = document.getElementById("statusText");
+              const retry = () => {
+                statusEl.textContent = "در حال بررسی اتصال...";
+                location.replace(target);
+              };
+              document.getElementById("retryBtn").addEventListener("click", retry);
+              window.addEventListener("online", () => {
+                statusEl.textContent = "اینترنت وصل شد، در حال ورود...";
+                setTimeout(retry, 400);
+              });
+            </script>
           </body>
           </html>
           EOF
@@ -173,7 +233,9 @@ jobs:
           import android.net.Uri;
           import android.os.Build;
           import android.os.Bundle;
+          import android.view.View;
           import android.view.Window;
+          import android.view.WindowManager;
           import android.webkit.WebResourceError;
           import android.webkit.WebResourceRequest;
           import android.webkit.WebResourceResponse;
@@ -189,10 +251,19 @@ jobs:
               super.onCreate(savedInstanceState);
               Window w = getWindow();
               int barColor = Color.parseColor("#2c1419");
+              w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
+              w.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
+              w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
               w.setStatusBarColor(barColor);
               w.setNavigationBarColor(barColor);
               if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 w.setNavigationBarContrastEnforced(false);
+              }
+              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                View decor = w.getDecorView();
+                int flags = decor.getSystemUiVisibility();
+                flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                decor.setSystemUiVisibility(flags);
               }
 
               if (this.bridge != null && this.bridge.getWebView() != null) {
