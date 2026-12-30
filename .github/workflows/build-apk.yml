@@ -59,7 +59,7 @@ jobs:
           EOF
 
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/splash-screen
           npx cap init "$APP_NAME" "$PKG_ID" --web-dir=www
           npx cap add android
 
@@ -67,12 +67,21 @@ jobs:
             const fs = require("fs");
             const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
             cfg.server = { url: process.env.SITE_URL, cleartext: false };
+            cfg.plugins = {
+              SplashScreen: {
+                launchShowDuration: 1800,
+                launchAutoHide: true,
+                backgroundColor: "#2c1419",
+                showSpinner: false
+              }
+            };
             fs.writeFileSync("capacitor.config.json", JSON.stringify(cfg, null, 2));
           '
           npx cap sync android
 
-      - name: Apply logo.png as Android launcher icon (if present)
+      - name: Apply logo.png as launcher icon & splash screen
         run: |
+          set -e
           if [ -f "logo.png" ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick >/dev/null 2>&1 || true
             BIN=""
@@ -93,13 +102,39 @@ jobs:
                 $BIN "logo.png" -resize "${sz}x${sz}!" "android/app/src/main/res/${dir}/ic_launcher_round.png"
                 $BIN "logo.png" -resize "${sz}x${sz}!" "android/app/src/main/res/${dir}/ic_launcher_foreground.png"
               done
+
+              mkdir -p "android/app/src/main/res/drawable"
+              $BIN -size 1080x1920 xc:"#2c1419" \
+                \( "logo.png" -resize 360x360 \) -gravity center -composite \
+                "android/app/src/main/res/drawable/splash.png"
             fi
           fi
 
-      - name: Add offline.html asset
+      - name: Theme status & navigation bars + offline page + eitaa intent
         env:
           SITE_URL: ${{ inputs.site_url }}
+          PKG_ID: ${{ inputs.package_id }}
         run: |
+          set -e
+          mkdir -p android/app/src/main/res/values
+          cat > android/app/src/main/res/values/styles.xml <<EOF
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+            <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+              <item name="colorPrimary">#2c1419</item>
+              <item name="colorPrimaryDark">#2c1419</item>
+              <item name="colorAccent">#c29552</item>
+              <item name="android:statusBarColor">#2c1419</item>
+              <item name="android:navigationBarColor">#2c1419</item>
+              <item name="android:windowLightStatusBar">false</item>
+              <item name="android:windowBackground">#2c1419</item>
+            </style>
+            <style name="AppTheme.NoActionBarLaunch" parent="AppTheme">
+              <item name="android:windowBackground">@drawable/splash</item>
+            </style>
+          </resources>
+          EOF
+
           mkdir -p android/app/src/main/assets
           cat > android/app/src/main/assets/offline.html <<EOF
           <!doctype html>
@@ -109,22 +144,97 @@ jobs:
             <meta name="viewport" content="width=device-width,initial-scale=1">
             <title>عدم اتصال - Mozhde FOOD</title>
             <style>
-              body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#2c1419;color:#fdf4e7;font-family:sans-serif;text-align:center}
-              .btn{display:inline-block;margin-top:14px;padding:12px 18px;border-radius:10px;background:#c29552;color:#2b1c0e;font-weight:800;text-decoration:none}
+              body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#2c1419,#4a1c26);color:#fdf4e7;font-family:sans-serif;text-align:center}
+              .card{max-width:400px;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(229,195,138,.35);border-radius:24px;padding:28px 22px}
+              h2{margin:0 0 10px;color:#e5c38a;font-size:21px}
+              p{margin:0 0 18px;font-size:13px;line-height:1.9;color:#f3e7d8}
+              .btn{display:inline-block;width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;background:linear-gradient(135deg,#c29552,#e5c38a);color:#2b1c0e;font-weight:800;text-decoration:none}
+              .sub{display:inline-block;margin-top:12px;color:#e5c38a;font-size:12px;text-decoration:none}
             </style>
           </head>
           <body>
-            <div>
+            <div class="card">
               <h2>اتصال اینترنت برقرار نیست</h2>
-              <p>اینترنت را بررسی کنید و دوباره تلاش نمایید.</p>
+              <p>برای دیدن محصولات و ثبت سفارش در Mozhde FOOD، اینترنت خود را وصل کنید و دوباره بزنید.</p>
               <a class="btn" href="${SITE_URL}">تلاش مجدد</a>
+              <a class="sub" href="https://eitaa.com/Mozhde_L">پشتیبانی در ایتا</a>
             </div>
           </body>
           </html>
           EOF
 
+          MAIN_JAVA=$(find android/app/src/main/java -name "MainActivity.java" | head -n 1)
+          if [ -n "$MAIN_JAVA" ]; then
+            cat > "$MAIN_JAVA" <<EOF
+          package ${PKG_ID};
+
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.view.Window;
+          import android.webkit.WebResourceError;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
+          import android.webkit.WebView;
+          import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.BridgeWebViewClient;
+
+          public class MainActivity extends BridgeActivity {
+            private static final String OFFLINE_URL = "file:///android_asset/offline.html";
+
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              Window w = getWindow();
+              int barColor = Color.parseColor("#2c1419");
+              w.setStatusBarColor(barColor);
+              w.setNavigationBarColor(barColor);
+              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                w.setNavigationBarContrastEnforced(false);
+              }
+
+              if (this.bridge != null && this.bridge.getWebView() != null) {
+                WebView webView = this.bridge.getWebView();
+                webView.setBackgroundColor(barColor);
+                webView.setWebViewClient(new BridgeWebViewClient(this.bridge) {
+                  @Override
+                  public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                    Uri uri = request.getUrl();
+                    String host = uri.getHost() != null ? uri.getHost().toLowerCase() : "";
+                    if (host.contains("eitaa.com") || host.contains("eita.ir")) {
+                      startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                      return true;
+                    }
+                    return super.shouldOverrideUrlLoading(view, request);
+                  }
+
+                  @Override
+                  public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                    super.onReceivedError(view, request, error);
+                    if (request.isForMainFrame()) {
+                      view.loadUrl(OFFLINE_URL);
+                    }
+                  }
+
+                  @Override
+                  public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
+                    super.onReceivedHttpError(view, request, errorResponse);
+                    if (request.isForMainFrame() && errorResponse.getStatusCode() >= 500) {
+                      view.loadUrl(OFFLINE_URL);
+                    }
+                  }
+                });
+              }
+            }
+          }
+          EOF
+          fi
+
       - name: Build Debug APK
         run: |
+          set -e
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
