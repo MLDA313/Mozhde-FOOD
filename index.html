@@ -88,7 +88,7 @@ a{color:inherit;text-decoration:none}
 header{
   background:rgba(255,255,255,.82);border-bottom:1px solid var(--ln);
   position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  transition:box-shadow .3s,background .3s;
+  transition:box-shadow .3s,background .3s,padding .25s;
 }
 header.scrolled{background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(42,26,18,.08)}
 .scroll-progress{
@@ -96,7 +96,7 @@ header.scrolled{background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(42,2
   background:linear-gradient(90deg,var(--wn),var(--gd),var(--gl));
   transition:width .08s linear;pointer-events:none;
 }
-.nav{max-width:1240px;margin:auto;padding:clamp(10px,1.5vw,14px) clamp(12px,2vw,22px);display:flex;align-items:center;gap:clamp(8px,1.4vw,18px);flex-wrap:wrap}
+.nav{max-width:1240px;margin:auto;padding:clamp(10px,1.5vw,14px) clamp(12px,2vw,22px);display:flex;align-items:center;gap:clamp(8px,1.4vw,18px);flex-wrap:wrap;transition:padding .25s}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex-shrink:0}
 .brand-mark{
   width:clamp(40px,5vw,46px);height:clamp(40px,5vw,46px);border-radius:14px;
@@ -115,7 +115,7 @@ header.scrolled{background:rgba(255,255,255,.96);box-shadow:0 8px 30px rgba(42,2
 .navlinks a::after{content:"";position:absolute;bottom:0;right:0;width:0;height:2px;background:linear-gradient(90deg,var(--wl),var(--gd));transition:width .3s;border-radius:2px}
 .navlinks a:hover{color:var(--wn)}
 .navlinks a:hover::after{width:100%}
-.search{flex:1 1 180px;min-width:0;position:relative}
+.search{flex:1 1 180px;min-width:0;position:relative;transition:max-height .25s,opacity .25s,margin .25s;max-height:46px;overflow:hidden}
 .search input{
   width:100%;border:1px solid var(--ln);background:var(--el);border-radius:12px;
   padding:10px 40px 10px 14px;outline:none;transition:border-color .25s,box-shadow .25s,background .25s;
@@ -230,7 +230,14 @@ h1 span{background:linear-gradient(135deg,var(--wn),var(--gd));-webkit-backgroun
   background:rgba(30,25,22,.48);backdrop-filter:blur(2px);
 }
 .product-img:hover::after{opacity:1}
-.tag{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,var(--gd),#dfb674);color:#2b1c0e;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:800;z-index:2;display:flex;align-items:center;gap:4px}
+
+.tag{position:absolute;top:10px;right:10px;border-radius:20px;padding:4px 10px;font-size:10px;font-weight:800;z-index:2;display:flex;align-items:center;gap:4px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.tag.t-hot{background:linear-gradient(135deg,#2c1419,#a82e43);color:#fde68a}
+.tag.t-new{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff}
+.tag.t-spicy{background:linear-gradient(135deg,#c2410c,#f97316);color:#fff}
+.tag.t-special{background:linear-gradient(135deg,#c29552,#f3d59b);color:#241408}
+.tag.t-pick{background:linear-gradient(135deg,#4a1c26,#c29552);color:#fff}
+
 .stock-pill{
   position:absolute;bottom:10px;left:10px;z-index:2;
   padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;
@@ -241,12 +248,15 @@ h1 span{background:linear-gradient(135deg,var(--wn),var(--gd));-webkit-backgroun
 .stock-pill.out{background:rgba(220,38,38,.18);color:#7f1d1d;border:1px solid rgba(220,38,38,.35)}
 .product-info{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
 .product-info h3{margin-bottom:5px;font-size:14.5px;font-weight:800}
-.desc{font-size:11.5px;color:var(--mt);line-height:1.65;margin-bottom:12px;flex:1}
+.desc{font-size:11.5px;color:var(--mt);line-height:1.65;margin-bottom:10px;flex:1}
+.weight-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;background:var(--bg);padding:3px;border-radius:11px;border:1px solid var(--ln)}
+.weight-switch button{padding:5px 6px;border-radius:8px;font-size:10.5px;font-weight:700;color:var(--mt);transition:all .2s}
+.weight-switch button.active{background:#fff;color:var(--wn);box-shadow:0 2px 8px rgba(42,26,18,.08)}
 .price-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed var(--ln)}
 .price{font-weight:900;color:var(--wn);font-size:14px}
 .unit{font-size:10.5px;color:var(--mt);margin-top:2px}
 .add{background:rgba(168,46,67,.09);color:var(--wn);border-radius:11px;padding:8px 12px;font-size:11.5px;font-weight:800;display:flex;align-items:center;gap:5px;border:1px solid rgba(168,46,67,.2)}
-.add:hover{background:linear-gradient(135deg,var(--wn),var(--wl));color:#fff}
+.add:hover:not(:disabled){background:linear-gradient(135deg,var(--wn),var(--wl));color:#fff}
 .add:disabled{opacity:.45;cursor:not-allowed;background:var(--el);color:var(--mt);border-color:var(--ln)}
 
 .more-wrap{margin-top:22px;text-align:center}
@@ -305,6 +315,7 @@ footer a:hover{color:var(--wn)}
 .ship-meter b{color:var(--wn)}
 .ship-track{height:6px;border-radius:999px;background:var(--ln);overflow:hidden;margin-top:7px}
 .ship-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--wn),var(--gd));transition:width .35s ease}
+.stock-alert{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:9px 12px;font-size:11.5px;font-weight:700;margin-bottom:10px}
 .cart-line{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px 0;border-bottom:1px solid var(--ln)}
 .cart-line small{display:block;color:var(--mt);font-size:11px;margin-top:4px}
 .qty{display:flex;align-items:center;gap:9px;margin-top:8px}
@@ -393,6 +404,8 @@ footer a:hover{color:var(--wn)}
 @media(max-width:760px){
   .navlinks{display:none}
   .search{order:3;flex-basis:100%}
+  header.scrolled .nav{padding:8px 12px}
+  header.scrolled .search{max-height:0;opacity:0;margin-top:-6px;pointer-events:none}
   .trust{grid-template-columns:1fr}
   .footer-inner{grid-template-columns:1fr}
 }
@@ -462,7 +475,7 @@ footer a:hover{color:var(--wn)}
     </div>
     <div class="steps-grid">
       <div class="step-card"><div class="step-num">۱</div><h3>انتخاب و بررسی محصول</h3><p>محصولات را ببینید و روی تصویرشان بزنید تا نمای سه‌بعدی و جدول ترکیبات باز شود.</p></div>
-      <div class="step-card"><div class="step-num">۲</div><h3>افزودن به سبد خرید</h3><p>تعداد دلخواه از هر محصول را به سبد خرید اضافه کرده و جمع کل را مشاهده کنید.</p></div>
+      <div class="step-card"><div class="step-num">۲</div><h3>افزودن به سبد خرید</h3><p>وزن و تعداد دلخواه را انتخاب کرده و جمع کل را مشاهده کنید.</p></div>
       <div class="step-card"><div class="step-num">۳</div><h3>وارد کردن اطلاعات تحویل</h3><p>نام، شماره تماس، شهر و آدرس دقیق خود را در فرم کوتاه سفارش ثبت کنید.</p></div>
       <div class="step-card"><div class="step-num">۴</div><h3>ارسال خودکار به ایتا</h3><p>متن کامل فاکتور ساخته می‌شود؛ با یک کلیک به ایتای ما ارسال یا کپی کنید.</p></div>
     </div>
@@ -562,6 +575,7 @@ footer a:hover{color:var(--wn)}
       <div id="shipText"></div>
       <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
     </div>
+    <div class="stock-alert" id="stockAlert" hidden></div>
     <div id="cartItems" style="flex:1"></div>
     <div id="cartBottom" hidden>
       <div class="total"><span>جمع کل سفارش</span><span id="cartTotal"></span></div>
@@ -622,6 +636,10 @@ footer a:hover{color:var(--wn)}
       <div class="specs-panel">
         <h3 id="vName"></h3>
         <div class="vprice" id="vPrice"></div>
+        <div class="weight-switch" id="vWeightSwitch">
+          <button type="button" data-w="std" class="active">بسته استاندارد</button>
+          <button type="button" data-w="xl">بسته بزرگ (۱.۹×)</button>
+        </div>
         <div class="vdesc" id="vDesc"></div>
         <div class="chart-row">
           <div class="donut" id="vDonut" data-meat=""></div>
@@ -660,7 +678,7 @@ footer a:hover{color:var(--wn)}
 <script>
 const EITA_ID = "Mozhde_L";
 const FREE_SHIP_TARGET = 500000;
-const CART_KEY = "mozhde_cart_v1";
+const CART_KEY = "mozhde_cart_v2";
 const FORM_KEY = "mozhde_form_v1";
 const FEATURED_IDS = [1, 2, 4, 8, 20, 21];
 
@@ -673,6 +691,7 @@ const footerEita=$("footerEitaLink");
 footerEita.textContent="@"+EITA_ID;
 footerEita.href="https://eitaa.com/"+EITA_ID;
 
+let bgPaused=false;
 (function initAmbientCanvas(){
   const canvas=$("bgCanvas");
   if(!canvas||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -696,6 +715,8 @@ footerEita.href="https://eitaa.com/"+EITA_ID;
   window.addEventListener("pointermove",e=>{pointer.tx=e.clientX;pointer.ty=e.clientY},{passive:true});
   let t=0;
   function frame(){
+    requestAnimationFrame(frame);
+    if(bgPaused)return;
     t+=0.012;
     ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
     pointer.x+=(pointer.tx-pointer.x)*0.06;pointer.y+=(pointer.ty-pointer.y)*0.06;
@@ -711,7 +732,6 @@ footerEita.href="https://eitaa.com/"+EITA_ID;
       ctx.fillStyle=d.gold?`rgba(194,149,82,${pulse})`:`rgba(168,46,67,${pulse*.75})`;
       ctx.fill();
     }
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
@@ -719,32 +739,55 @@ footerEita.href="https://eitaa.com/"+EITA_ID;
 const SVG_FALLBACK="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="#efe5d8"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#a82e43" font-family="sans-serif" font-size="18" font-weight="bold">Mozhde FOOD</text></svg>`);
 
 const products=[
-  {id:1,name:"سوسیس آلمانی ویژه",category:"سوسیس",price:185000,stock:14,unit:"۵۰۰ گرم",desc:"گوشت گوساله و ادویه آلمانی",tag:"پرفروش",img:"1.png",meat:72,fat:18,other:10,protein:15,cal:290,composition:["گوشت گوساله ۷۲٪","چربی طبیعی ۱۸٪","ادویه آلمانی","نمک و نیتریت","پوشش طبیعی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۲",exp:"۱۴۰۵/۱۲/۱۰"},
-  {id:2,name:"هات‌داگ گوشت",category:"سوسیس",price:210000,stock:8,unit:"۵۰۰ گرم",desc:"هات‌داگ با گوشت خالص",tag:"منتخب",img:"2.png",meat:80,fat:12,other:8,protein:17,cal:270,composition:["گوشت گوساله ۸۰٪","چربی ۱۲٪","ادویه دودی","نمک","پوشش گوشتی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۰",exp:"۱۴۰۵/۱۲/۰۸"},
-  {id:3,name:"کالباس مرغ",category:"کالباس و ژامبون",price:195000,stock:12,unit:"۵۰۰ گرم",desc:"کالباس مرغ تازه",tag:"",img:"3.png",meat:68,fat:14,other:18,protein:14,cal:240,composition:["گوشت مرغ ۶۸٪","چربی ۱۴٪","نشاسته","ادویه","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۸",exp:"۱۴۰۵/۱۲/۰۵"},
-  {id:4,name:"ژامبون گوشت ممتاز",category:"کالباس و ژامبون",price:285000,stock:6,unit:"۵۰۰ گرم",desc:"ژامبون ممتاز گوشت گوساله",tag:"ویژه",img:"4.png",meat:88,fat:8,other:4,protein:19,cal:230,composition:["گوشت گوساله ۸۸٪","چربی ۸٪","ادویه ممتاز","نمک دریا"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۵",exp:"۱۴۰۵/۱۲/۰۲"},
-  {id:5,name:"همبرگر گوشت",category:"همبرگر",price:245000,stock:10,unit:"۴ عددی",desc:"همبرگر گوشت گوساله",tag:"",img:"5.png",meat:75,fat:16,other:9,protein:18,cal:310,composition:["گوشت گوساله ۷۵٪","چربی ۱۶٪","ادویه مخصوص","پیاز","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۴",exp:"۱۴۰۵/۱۲/۱۲"},
-  {id:6,name:"همبرگر مخصوص",category:"همبرگر",price:310000,stock:0,unit:"۴ عددی",desc:"همبرگر مخصوص با ادویه ویژه",tag:"پیشنهادی",img:"6.png",meat:82,fat:14,other:4,protein:20,cal:330,composition:["گوشت گوساله ۸۲٪","چربی ۱۴٪","ادویه ویژه","پیاز"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۶",exp:"۱۴۰۵/۱۲/۰۴"},
-  {id:7,name:"ناگت مرغ",category:"ناگت",price:175000,stock:20,unit:"۵۰۰ گرم",desc:"ناگت مرغ خوشمزه",tag:"",img:"7.png",meat:65,fat:12,other:23,protein:14,cal:260,composition:["گوشت مرغ ۶۵٪","سوخاری","چربی ۱۲٪","ادویه","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۶",exp:"۱۴۰۵/۱۲/۱۴"},
-  {id:8,name:"ناگت سوخاری",category:"ناگت",price:205000,stock:5,unit:"۵۰۰ گرم",desc:"ناگت سوخاری ترد",tag:"جدید",img:"8.png",meat:60,fat:13,other:27,protein:13,cal:280,composition:["گوشت مرغ ۶۰٪","آرد سوخاری","چربی ۱۳٪","ادویه"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۸",exp:"۱۴۰۵/۱۲/۱۶"},
-  {id:9,name:"سوسیس کوکتل",category:"سوسیس",price:165000,stock:18,unit:"۵۰۰ گرم",desc:"سوسیس کوکتل کوچک",tag:"",img:"9.png",meat:70,fat:16,other:14,protein:14,cal:250,composition:["گوشت گوساله ۷۰٪","چربی ۱۶٪","نشاسته","ادویه"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۰",exp:"۱۴۰۵/۱۲/۱۸"},
-  {id:10,name:"کالباس خشک",category:"کالباس و ژامبون",price:265000,stock:9,unit:"۴۰۰ گرم",desc:"کالباس خشک ممتاز",tag:"",img:"10.png",meat:78,fat:10,other:12,protein:18,cal:240,composition:["گوشت گوساله ۷۸٪","چربی ۱۰٪","ادویه خشک","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۱",exp:"۱۴۰۵/۱۲/۰۹"},
-  {id:11,name:"همبرگر کلاسیک",category:"همبرگر",price:225000,stock:15,unit:"۴ عددی",desc:"همبرگر کلاسیک",tag:"",img:"11.png",meat:73,fat:15,other:12,protein:16,cal:300,composition:["گوشت گوساله ۷۳٪","چربی ۱۵٪","ادویه","پیاز"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۳",exp:"۱۴۰۵/۱۲/۱۱"},
-  {id:12,name:"ناگت مرغ تند",category:"ناگت",price:195000,stock:11,unit:"۵۰۰ گرم",desc:"ناگت مرغ با طعم تند",tag:"تند",img:"12.png",meat:62,fat:13,other:25,protein:14,cal:275,composition:["گوشت مرغ ۶۲٪","سوخاری تند","چربی ۱۳٪","فلفل قرمز"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۷",exp:"۱۴۰۵/۱۲/۱۵"},
-  {id:15,name:"سوسیس پپرونی",category:"سوسیس",price:235000,stock:13,unit:"۵۰۰ گرم",desc:"سوسیس پپرونی تند",tag:"",img:"15.png",meat:76,fat:17,other:7,protein:16,cal:300,composition:["گوشت گوساله ۷۶٪","چربی ۱۷٪","فلفل قرمز","ادویه دودی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۹",exp:"۱۴۰۵/۱۲/۰۷"},
-  {id:16,name:"ژامبون مرغ",category:"کالباس و ژامبون",price:215000,stock:16,unit:"۵۰۰ گرم",desc:"ژامبون مرغ تازه",tag:"",img:"16.png",meat:85,fat:6,other:9,protein:18,cal:180,composition:["گوشت مرغ ۸۵٪","چربی ۶٪","ادویه","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۷",exp:"۱۴۰۵/۱۲/۰۵"},
-  {id:19,name:"کالباس پپرونی",category:"کالباس و ژامبون",price:275000,stock:10,unit:"۵۰۰ گرم",desc:"کالباس پپرونی تند و معطر با ادویه ویژه",tag:"جدید",img:"19.png",meat:82,fat:13,other:5,protein:18,cal:265,composition:["گوشت گوساله ۸۲٪","چربی ۱۳٪","فلفل قرمز","ادویه دودی","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۵",exp:"۱۴۰۵/۱۲/۲۳"},
-  {id:20,name:"مارتادلا",category:"کالباس و ژامبون",price:295000,stock:9,unit:"۵۰۰ گرم",desc:"مارتادلا ایتالیایی لطیف و خوش‌عطر",tag:"منتخب",img:"20.png",meat:84,fat:11,other:5,protein:19,cal:250,composition:["گوشت گوساله و مرغ ۸۴٪","چربی ۱۱٪","فلفل سیاه","ادویه ایتالیایی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۶",exp:"۱۴۰۵/۱۲/۲۴"},
-  {id:21,name:"ژامبون بوقلمون",category:"کالباس و ژامبون",price:305000,stock:12,unit:"۵۰۰ گرم",desc:"ژامبون بوقلمون کم‌چرب و پروتئینی",tag:"ویژه",img:"21.png",meat:90,fat:5,other:5,protein:21,cal:175,composition:["گوشت بوقلمون ۹۰٪","چربی ۵٪","ادویه طبیعی","نمک دریا"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۷",exp:"۱۴۰۵/۱۲/۲۵"}
+  {id:1,name:"سوسیس آلمانی ویژه",category:"سوسیس",price:185000,stock:14,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"گوشت گوساله و ادویه آلمانی",tag:"پرفروش",img:"1.png",meat:72,fat:18,other:10,protein:15,cal:290,composition:["گوشت گوساله ۷۲٪","چربی طبیعی ۱۸٪","ادویه آلمانی","نمک و نیتریت","پوشش طبیعی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۲",exp:"۱۴۰۵/۱۲/۱۰"},
+  {id:2,name:"هات‌داگ گوشت",category:"سوسیس",price:210000,stock:8,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"هات‌داگ با گوشت خالص",tag:"منتخب",img:"2.png",meat:80,fat:12,other:8,protein:17,cal:270,composition:["گوشت گوساله ۸۰٪","چربی ۱۲٪","ادویه دودی","نمک","پوشش گوشتی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۰",exp:"۱۴۰۵/۱۲/۰۸"},
+  {id:3,name:"کالباس مرغ",category:"کالباس و ژامبون",price:195000,stock:12,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"کالباس مرغ تازه",tag:"",img:"3.png",meat:68,fat:14,other:18,protein:14,cal:240,composition:["گوشت مرغ ۶۸٪","چربی ۱۴٪","نشاسته","ادویه","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۸",exp:"۱۴۰۵/۱۲/۰۵"},
+  {id:4,name:"ژامبون گوشت ممتاز",category:"کالباس و ژامبون",price:285000,stock:6,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"ژامبون ممتاز گوشت گوساله",tag:"ویژه",img:"4.png",meat:88,fat:8,other:4,protein:19,cal:230,composition:["گوشت گوساله ۸۸٪","چربی ۸٪","ادویه ممتاز","نمک دریا"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۵",exp:"۱۴۰۵/۱۲/۰۲"},
+  {id:5,name:"همبرگر گوشت",category:"همبرگر",price:245000,stock:10,unit:"۴ عددی",xlUnit:"۸ عددی",desc:"همبرگر گوشت گوساله",tag:"",img:"5.png",meat:75,fat:16,other:9,protein:18,cal:310,composition:["گوشت گوساله ۷۵٪","چربی ۱۶٪","ادویه مخصوص","پیاز","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۴",exp:"۱۴۰۵/۱۲/۱۲"},
+  {id:6,name:"همبرگر مخصوص",category:"همبرگر",price:310000,stock:0,unit:"۴ عددی",xlUnit:"۸ عددی",desc:"همبرگر مخصوص با ادویه ویژه",tag:"پیشنهادی",img:"6.png",meat:82,fat:14,other:4,protein:20,cal:330,composition:["گوشت گوساله ۸۲٪","چربی ۱۴٪","ادویه ویژه","پیاز"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۶",exp:"۱۴۰۵/۱۲/۰۴"},
+  {id:7,name:"ناگت مرغ",category:"ناگت",price:175000,stock:20,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"ناگت مرغ خوشمزه",tag:"",img:"7.png",meat:65,fat:12,other:23,protein:14,cal:260,composition:["گوشت مرغ ۶۵٪","سوخاری","چربی ۱۲٪","ادویه","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۶",exp:"۱۴۰۵/۱۲/۱۴"},
+  {id:8,name:"ناگت سوخاری",category:"ناگت",price:205000,stock:5,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"ناگت سوخاری ترد",tag:"جدید",img:"8.png",meat:60,fat:13,other:27,protein:13,cal:280,composition:["گوشت مرغ ۶۰٪","آرد سوخاری","چربی ۱۳٪","ادویه"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۸",exp:"۱۴۰۵/۱۲/۱۶"},
+  {id:9,name:"سوسیس کوکتل",category:"سوسیس",price:165000,stock:18,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"سوسیس کوکتل کوچک",tag:"",img:"9.png",meat:70,fat:16,other:14,protein:14,cal:250,composition:["گوشت گوساله ۷۰٪","چربی ۱۶٪","نشاسته","ادویه"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۰",exp:"۱۴۰۵/۱۲/۱۸"},
+  {id:10,name:"کالباس خشک",category:"کالباس و ژامبون",price:265000,stock:9,unit:"۴۰۰ گرم",xlUnit:"۸۰۰ گرم",desc:"کالباس خشک ممتاز",tag:"",img:"10.png",meat:78,fat:10,other:12,protein:18,cal:240,composition:["گوشت گوساله ۷۸٪","چربی ۱۰٪","ادویه خشک","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۱",exp:"۱۴۰۵/۱۲/۰۹"},
+  {id:11,name:"همبرگر کلاسیک",category:"همبرگر",price:225000,stock:15,unit:"۴ عددی",xlUnit:"۸ عددی",desc:"همبرگر کلاسیک",tag:"",img:"11.png",meat:73,fat:15,other:12,protein:16,cal:300,composition:["گوشت گوساله ۷۳٪","چربی ۱۵٪","ادویه","پیاز"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۳",exp:"۱۴۰۵/۱۲/۱۱"},
+  {id:12,name:"ناگت مرغ تند",category:"ناگت",price:195000,stock:11,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"ناگت مرغ با طعم تند",tag:"تند",img:"12.png",meat:62,fat:13,other:25,protein:14,cal:275,composition:["گوشت مرغ ۶۲٪","سوخاری تند","چربی ۱۳٪","فلفل قرمز"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۱۷",exp:"۱۴۰۵/۱۲/۱۵"},
+  {id:15,name:"سوسیس پپرونی",category:"سوسیس",price:235000,stock:13,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"سوسیس پپرونی تند",tag:"",img:"15.png",meat:76,fat:17,other:7,protein:16,cal:300,composition:["گوشت گوساله ۷۶٪","چربی ۱۷٪","فلفل قرمز","ادویه دودی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۹",exp:"۱۴۰۵/۱۲/۰۷"},
+  {id:16,name:"ژامبون مرغ",category:"کالباس و ژامبون",price:215000,stock:16,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"ژامبون مرغ تازه",tag:"",img:"16.png",meat:85,fat:6,other:9,protein:18,cal:180,composition:["گوشت مرغ ۸۵٪","چربی ۶٪","ادویه","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۰۷",exp:"۱۴۰۵/۱۲/۰۵"},
+  {id:19,name:"کالباس پپرونی",category:"کالباس و ژامبون",price:275000,stock:10,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"کالباس پپرونی تند و معطر با ادویه ویژه",tag:"جدید",img:"19.png",meat:82,fat:13,other:5,protein:18,cal:265,composition:["گوشت گوساله ۸۲٪","چربی ۱۳٪","فلفل قرمز","ادویه دودی","نمک"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۵",exp:"۱۴۰۵/۱۲/۲۳"},
+  {id:20,name:"مارتادلا",category:"کالباس و ژامبون",price:295000,stock:9,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"مارتادلا ایتالیایی لطیف و خوش‌عطر",tag:"منتخب",img:"20.png",meat:84,fat:11,other:5,protein:19,cal:250,composition:["گوشت گوساله و مرغ ۸۴٪","چربی ۱۱٪","فلفل سیاه","ادویه ایتالیایی"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۶",exp:"۱۴۰۵/۱۲/۲۴"},
+  {id:21,name:"ژامبون بوقلمون",category:"کالباس و ژامبون",price:305000,stock:12,unit:"۵۰۰ گرم",xlUnit:"۱ کیلوگرم",desc:"ژامبون بوقلمون کم‌چرب و پروتئینی",tag:"ویژه",img:"21.png",meat:90,fat:5,other:5,protein:21,cal:175,composition:["گوشت بوقلمون ۹۰٪","چربی ۵٪","ادویه طبیعی","نمک دریا"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۷",exp:"۱۴۰۵/۱۲/۲۵"}
 ];
 
-let cart={}, selectedCategory="همه", sortMode="default", onlyInStock=false, moreOpen=false, lastOrderText="";
+let cart={}, weightChoice={}, selectedCategory="همه", sortMode="default", onlyInStock=false, moreOpen=false, lastOrderText="", viewerProductId=null;
 
 try{
   const savedCart=JSON.parse(localStorage.getItem(CART_KEY)||"{}");
   if(savedCart && typeof savedCart==="object")cart=savedCart;
 }catch{}
 const saveCart=()=>{try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch{}};
+
+function getVariant(p, mode="std"){
+  const isXl=mode==="xl";
+  return {mode:isXl?"xl":"std", unit:isXl?p.xlUnit:p.unit, price:isXl?Math.round(p.price*1.9):p.price, stockCost:isXl?2:1};
+}
+function usedStockForProduct(id){
+  return Object.entries(cart).reduce((sum,[key,q])=>{
+    const [pid,mode]=key.split(":");
+    if(Number(pid)!==Number(id))return sum;
+    const p=products.find(x=>x.id===Number(id));
+    return sum + q*(mode==="xl"?2:1);
+  },0);
+}
+function tagClass(tag){
+  if(tag==="پرفروش")return "t-hot";
+  if(tag==="جدید")return "t-new";
+  if(tag==="تند")return "t-spicy";
+  if(tag==="ویژه")return "t-special";
+  return "t-pick";
+}
+function syncBgPause(){
+  bgPaused = $("cartOverlay").classList.contains("show") || $("checkoutModal").classList.contains("show") || $("viewer3d").classList.contains("show");
+}
 
 function toast(msg, icon="fa-check-circle"){
   const el=$("toast");
@@ -755,30 +798,43 @@ function toast(msg, icon="fa-check-circle"){
 }
 
 function makeCardHTML(p, eager=false){
+  const mode=weightChoice[p.id]||"std";
+  const v=getVariant(p,mode);
   const premium=(p.tag==="پرفروش"||p.tag==="ویژه")?" premium":"";
   const loadingAttr=eager?'loading="eager" fetchpriority="high" decoding="sync"':'loading="lazy" decoding="async"';
+  const canAdd=p.stock>0 && (usedStockForProduct(p.id)+v.stockCost)<=p.stock;
   return `
     <article class="product${premium}">
       <div class="product-img" onclick="openViewer(${p.id})">
         <img src="${p.img}" alt="${escapeHtml(p.name)}" ${loadingAttr} onload="this.parentElement.classList.add('loaded')" onerror="this.onerror=null;this.src='${SVG_FALLBACK}';this.parentElement.classList.add('loaded')">
-        ${p.tag?`<span class="tag"><i class="fas fa-fire"></i> ${escapeHtml(p.tag)}</span>`:""}
+        ${p.tag?`<span class="tag ${tagClass(p.tag)}"><i class="fas fa-fire"></i> ${escapeHtml(p.tag)}</span>`:""}
         <span class="stock-pill ${p.stock>0?'in':'out'}"><i class="fas ${p.stock>0?'fa-snowflake':'fa-ban'}"></i> ${p.stock>0?'موجود':'ناموجود'}</span>
       </div>
       <div class="product-info">
         <h3>${escapeHtml(p.name)}</h3>
         <div class="desc">${escapeHtml(p.desc)}</div>
+        <div class="weight-switch">
+          <button type="button" class="${mode==='std'?'active':''}" onclick="setWeight(${p.id},'std')">${escapeHtml(p.unit)}</button>
+          <button type="button" class="${mode==='xl'?'active':''}" onclick="setWeight(${p.id},'xl')">${escapeHtml(p.xlUnit)}</button>
+        </div>
         <div class="price-row">
-          <div><div class="price">${toman(p.price)}</div><div class="unit">${escapeHtml(p.unit)}</div></div>
-          <button class="add" ${p.stock<=0?"disabled":""} onclick="addToCart(${p.id})">${p.stock>0?'<i class="fas fa-cart-plus"></i> افزودن':'ناموجود'}</button>
+          <div><div class="price">${toman(v.price)}</div><div class="unit">${escapeHtml(v.unit)}</div></div>
+          <button class="add" ${canAdd?"":"disabled"} onclick="addToCart(${p.id})">${p.stock<=0?'ناموجود':canAdd?'<i class="fas fa-cart-plus"></i> افزودن':'سقف موجودی'}</button>
         </div>
       </div>
     </article>`;
 }
 
+function setWeight(id,mode){
+  weightChoice[id]=mode;
+  renderProducts();
+  if(viewerProductId===id)syncViewerWeight();
+}
+window.setWeight=setWeight;
+
 function renderProducts(){
   const q=$("searchInput").value.trim().toLowerCase();
   const isDefaultView=(selectedCategory==="همه" && !q && !onlyInStock && sortMode==="default");
-
   const sortFn=(a,b)=>sortMode==="low"?a.price-b.price:sortMode==="high"?b.price-a.price:a.id-b.id;
 
   if(isDefaultView){
@@ -832,35 +888,74 @@ function renderShowcase(){
 function addToCart(id){
   const p=products.find(x=>x.id===id);
   if(!p||p.stock<=0){toast("این محصول موجود نیست.","fa-exclamation-circle");return}
-  if((cart[id]||0)>=p.stock){toast("بیشتر از موجودی انبار نمی‌توانید اضافه کنید.","fa-exclamation-circle");return}
-  cart[id]=(cart[id]||0)+1;saveCart();renderCart();toast(`«${p.name}» به سبد اضافه شد`);
+  const v=getVariant(p,weightChoice[id]||"std");
+  if(usedStockForProduct(id)+v.stockCost>p.stock){toast("بیشتر از موجودی انبار نمی‌توانید اضافه کنید.","fa-exclamation-circle");return}
+  const key=`${id}:${v.mode}`;
+  cart[key]=(cart[key]||0)+1;
+  saveCart();renderCart();renderProducts();
+  toast(`«${p.name} (${v.unit})» به سبد اضافه شد`);
 }
 window.addToCart=addToCart;
 
-function changeQty(id,d){
-  const p=products.find(x=>x.id===id);
-  if(d>0&&p&&(cart[id]||0)>=p.stock){toast("موجودی کافی نیست.","fa-exclamation-circle");return}
-  cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];saveCart();renderCart();
+function changeQty(key,d){
+  const [id,mode]=key.split(":");
+  const p=products.find(x=>x.id===Number(id));
+  if(!p)return;
+  const cost=mode==="xl"?2:1;
+  if(d>0 && usedStockForProduct(p.id)+cost>p.stock){toast("موجودی کافی نیست.","fa-exclamation-circle");return}
+  cart[key]=(cart[key]||0)+d;
+  if(cart[key]<=0)delete cart[key];
+  saveCart();renderCart();renderProducts();
 }
 window.changeQty=changeQty;
 
+function sanitizeCartForCheckout(){
+  const issues=[];
+  Object.keys(cart).forEach(key=>{
+    const [id,mode]=key.split(":");
+    const p=products.find(x=>x.id===Number(id));
+    if(!p||p.stock<=0){issues.push(`«${p?p.name:'محصول'}» ناموجود بود و از سبد حذف شد.`);delete cart[key]}
+  });
+  products.forEach(p=>{
+    let used=usedStockForProduct(p.id);
+    if(used<=p.stock)return;
+    const keys=Object.keys(cart).filter(k=>k.startsWith(p.id+":")).reverse();
+    for(const k of keys){
+      const cost=k.endsWith(":xl")?2:1;
+      while(cart[k]>0 && used>p.stock){cart[k]--;used-=cost}
+      if(cart[k]<=0)delete cart[k];
+    }
+    issues.push(`تعداد «${p.name}» با موجودی فعلی انبار هماهنگ شد.`);
+  });
+  saveCart();
+  return issues;
+}
+
 function renderCart(){
-  const entries=Object.entries(cart).filter(([id,q])=>q>0&&products.some(x=>x.id===Number(id)));
+  const entries=Object.entries(cart).filter(([key,q])=>{
+    if(q<=0)return false;
+    const [id]=key.split(":");
+    const p=products.find(x=>x.id===Number(id));
+    return p && p.stock>0;
+  });
   const count=entries.reduce((s,[,q])=>s+q,0);
   $("cartCount").textContent=fa(count);
   const items=$("cartItems");
   $("cartBottom").hidden=!entries.length;
   $("shipMeter").hidden=!entries.length;
+  $("stockAlert").hidden=true;
   if(!entries.length){items.innerHTML='<div class="empty"><i class="fas fa-shopping-basket"></i>سبد خرید شما هنوز خالی است.</div>';return}
   let total=0;
-  items.innerHTML=entries.map(([id,q])=>{
-    const p=products.find(x=>x.id===Number(id));total+=p.price*q;
-    return `<div class="cart-line"><div><b>${escapeHtml(p.name)}</b><small>${toman(p.price)} · ${escapeHtml(p.unit)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)"><i class="fas fa-minus"></i></button><span>${fa(q)}</span><button onclick="changeQty(${p.id},1)"><i class="fas fa-plus"></i></button><button class="remove" onclick="changeQty(${p.id},-${q})"><i class="fas fa-trash"></i> حذف</button></div></div><b>${toman(p.price*q)}</b></div>`;
+  items.innerHTML=entries.map(([key,q])=>{
+    const [id,mode]=key.split(":");
+    const p=products.find(x=>x.id===Number(id));
+    const v=getVariant(p,mode);
+    total+=v.price*q;
+    return `<div class="cart-line"><div><b>${escapeHtml(p.name)}</b><small>${toman(v.price)} · ${escapeHtml(v.unit)}</small><div class="qty"><button onclick="changeQty('${key}',-1)"><i class="fas fa-minus"></i></button><span>${fa(q)}</span><button onclick="changeQty('${key}',1)"><i class="fas fa-plus"></i></button><button class="remove" onclick="changeQty('${key}',-${q})"><i class="fas fa-trash"></i> حذف</button></div></div><b>${toman(v.price*q)}</b></div>`;
   }).join("");
   $("cartTotal").textContent=toman(total);
   const rem=Math.max(0,FREE_SHIP_TARGET-total);
-  const pct=Math.min(100,(total/FREE_SHIP_TARGET)*100);
-  $("shipFill").style.width=pct+"%";
+  $("shipFill").style.width=Math.min(100,(total/FREE_SHIP_TARGET)*100)+"%";
   $("shipText").innerHTML=rem>0?`تا ارسال رایگان <b>${toman(rem)}</b> مانده`:`<b>تبریک!</b> سفارش شما واجد ارسال رایگان است.`;
 }
 
@@ -992,24 +1087,42 @@ document.querySelectorAll(".stage-themes button").forEach(btn=>btn.addEventListe
   if(btn.dataset.theme==="dark")st.classList.add("theme-dark");
 }));
 
+function syncViewerWeight(){
+  const p=products.find(x=>x.id===viewerProductId);if(!p)return;
+  const mode=weightChoice[p.id]||"std";
+  const v=getVariant(p,mode);
+  $("vPrice").textContent=toman(v.price)+" · "+v.unit;
+  $("spWeight").textContent=v.unit;
+  document.querySelectorAll("#vWeightSwitch button").forEach(b=>{
+    const m=b.dataset.w;
+    b.textContent=m==="xl"?p.xlUnit:p.unit;
+    b.classList.toggle("active",m===mode);
+  });
+}
+document.querySelectorAll("#vWeightSwitch button").forEach(btn=>{
+  btn.onclick=()=>{if(!viewerProductId)return;setWeight(viewerProductId,btn.dataset.w)};
+});
+
 function openViewer(id){
   const p=products.find(x=>x.id===id);if(!p)return;
-  $("vName").textContent=p.name;$("vPrice").textContent=toman(p.price)+" · "+p.unit;$("vDesc").textContent=p.desc;
+  viewerProductId=id;
+  $("vName").textContent=p.name;$("vDesc").textContent=p.desc;
+  syncViewerWeight();
   const meat=p.meat||70,fat=p.fat||15,other=Math.max(0,100-meat-fat);
   $("vDonut").style.background=`conic-gradient(var(--wn) 0 ${meat}%,var(--gd) ${meat}% ${meat+fat}%,#94a3b8 ${meat+fat}% 100%)`;
   $("vDonut").dataset.meat="گوشت\n"+fa(meat)+"٪";
   $("lgMeat").textContent=fa(meat)+"٪";$("lgFat").textContent=fa(fat)+"٪";$("lgOther").textContent=fa(other)+"٪";
   $("barProteinLabel").textContent=fa(p.protein)+" گرم";$("barFatLabel").textContent=fa(fat)+" گرم";$("barCalLabel").textContent=fa(p.cal)+" کالری";
   requestAnimationFrame(()=>{$("barProtein").style.width=Math.min(100,p.protein*4)+"%";$("barFat").style.width=Math.min(100,fat*4)+"%";$("barCal").style.width=Math.min(100,p.cal/5)+"%"});
-  $("spWeight").textContent=p.unit;$("spStore").textContent=p.store;$("spProd").textContent=p.prod;$("spExp").textContent=p.exp;
+  $("spStore").textContent=p.store;$("spProd").textContent=p.prod;$("spExp").textContent=p.exp;
   $("vComposition").innerHTML=p.composition.map(c=>`<li>${escapeHtml(c)}</li>`).join("");
   $("vAdd").onclick=()=>{addToCart(p.id);closeViewer()};
   $("vShare").href=`https://eitaa.com/share/url?url=${encodeURIComponent(location.href)}&text=${encodeURIComponent(`${p.name} - ${toman(p.price)} (${p.unit}) در Mozhde FOOD`)}`;
-  $("viewer3d").classList.add("show");viewerVisible=true;$("stageLoading").style.display="grid";
+  $("viewer3d").classList.add("show");viewerVisible=true;syncBgPause();$("stageLoading").style.display="grid";
   requestAnimationFrame(()=>{disposeThree();const t=initThree();if(t){t.root.add(buildProductObject(p));rotY=0;rotX=0.22;camZ=6.6;autoRotate=true;$("toggleSpinBtn").classList.add("active");animateThree()}$("stageLoading").style.display="none"});
 }
 window.openViewer=openViewer;
-function closeViewer(){$("viewer3d").classList.remove("show");viewerVisible=false;disposeThree()}
+function closeViewer(){$("viewer3d").classList.remove("show");viewerVisible=false;viewerProductId=null;disposeThree();syncBgPause()}
 $("closeViewer").onclick=$("vClose").onclick=closeViewer;
 $("viewer3d").addEventListener("click",e=>{if(e.target===$("viewer3d"))closeViewer()});
 
@@ -1040,9 +1153,9 @@ $("toggleMoreBtn").addEventListener("click",()=>{
 });
 
 const overlay=$("cartOverlay"), modal=$("checkoutModal");
-$("openCart").onclick=()=>overlay.classList.add("show");
-$("closeCart").onclick=()=>overlay.classList.remove("show");
-overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.classList.remove("show")});
+$("openCart").onclick=()=>{renderCart();overlay.classList.add("show");syncBgPause()};
+$("closeCart").onclick=()=>{overlay.classList.remove("show");syncBgPause()};
+overlay.addEventListener("click",e=>{if(e.target===overlay){overlay.classList.remove("show");syncBgPause()}});
 
 const form=$("checkoutForm");
 try{
@@ -1050,17 +1163,36 @@ try{
   ["name","phone","city","address","note"].forEach(k=>{if(savedForm[k]&&form.elements[k])form.elements[k].value=savedForm[k]});
 }catch{}
 
-$("checkoutBtn").onclick=()=>{overlay.classList.remove("show");form.hidden=false;$("eitaStep").hidden=true;modal.classList.add("show")};
-$("closeCheckout").onclick=()=>modal.classList.remove("show");
-modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+$("checkoutBtn").onclick=()=>{
+  const issues=sanitizeCartForCheckout();
+  renderCart();renderProducts();
+  if(issues.length){
+    $("stockAlert").hidden=false;
+    $("stockAlert").textContent=issues.join(" ");
+    toast("موجودی سبد خرید به‌روزرسانی شد.","fa-exclamation-triangle");
+    return;
+  }
+  overlay.classList.remove("show");form.hidden=false;$("eitaStep").hidden=true;modal.classList.add("show");syncBgPause();
+};
+$("closeCheckout").onclick=()=>{modal.classList.remove("show");syncBgPause()};
+modal.addEventListener("click",e=>{if(e.target===modal){modal.classList.remove("show");syncBgPause()}});
 
 form.addEventListener("submit",e=>{
   e.preventDefault();
+  const issues=sanitizeCartForCheckout();
+  renderCart();
+  if(issues.length){toast(issues[0],"fa-exclamation-triangle");modal.classList.remove("show");overlay.classList.add("show");syncBgPause();return}
   const data=Object.fromEntries(new FormData(e.target).entries());
   try{localStorage.setItem(FORM_KEY,JSON.stringify(data))}catch{}
   const orderCode="MF-"+Math.floor(10000+Math.random()*90000);
   let total=0;
-  const lines=Object.entries(cart).map(([id,q])=>{const p=products.find(x=>x.id===Number(id));if(!p)return"";const sub=p.price*q;total+=sub;return `▫️ ${p.name} (${p.unit})\n   تعداد: ${fa(q)} عدد | مبلغ: ${toman(sub)}`}).filter(Boolean).join("\n");
+  const lines=Object.entries(cart).map(([key,q])=>{
+    const [id,mode]=key.split(":");
+    const p=products.find(x=>x.id===Number(id));if(!p||q<=0)return"";
+    const v=getVariant(p,mode);const sub=v.price*q;total+=sub;
+    return `▫️ ${p.name} (${v.unit})\n   تعداد: ${fa(q)} بسته | مبلغ: ${toman(sub)}`;
+  }).filter(Boolean).join("\n");
+  if(!lines){toast("سبد خرید خالی است.","fa-exclamation-circle");return}
   lastOrderText=`🛒 سفارش جدید - Mozhde FOOD\n🔢 کد پیگیری: ${orderCode}\n━━━━━━━━━━━━━━\n📦 اقلام سفارش:\n${lines}\n━━━━━━━━━━━━━━\n💰 جمع کل: ${toman(total)}\n━━━━━━━━━━━━━━\n👤 نام گیرنده: ${data.name}\n📞 شماره تماس: ${data.phone}\n🏙 شهر: ${data.city}\n📍 آدرس: ${data.address}${data.note?`\n📝 توضیحات: ${data.note}`:""}`;
   $("receiptCode").textContent=orderCode;
   $("orderPreview").textContent=lastOrderText;
