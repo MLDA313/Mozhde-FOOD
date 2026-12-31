@@ -303,29 +303,41 @@ jobs:
           VNAME: ${{ inputs.version_name }}
         run: |
           set -e
-          echo "$KS_B64" | base64 -d > android/app/mozhde-release.jks
+          echo "$KS_B64" | tr -d '[:space:]' | base64 -d > android/app/mozhde-release.jks
 
           node -e '
             const fs = require("fs");
+            const esc = (s) => String(s).replace(/\\/g, "\\\\").replace(/"/g, "\\\"");
             const p = "android/app/build.gradle";
             let g = fs.readFileSync(p, "utf8");
-            g = g.replace(/versionCode\s+\d+/, "versionCode " + process.env.VCODE);
-            g = g.replace(/versionName\s+"[^"]+"/, "versionName \"" + process.env.VNAME + "\"");
-            const signing = `
-            signingConfigs {
-              release {
-                storeFile file("mozhde-release.jks")
-                storePassword "${process.env.KS_PASS}"
-                keyAlias "${process.env.ALIAS}"
-                keyPassword "${process.env.KEY_PASS}"
-              }
+
+            g = g.replace(/\n?\s*signingConfig\s+signingConfigs\.release\s*/g, "\n");
+            g = g.replace(/versionCode\s+\d+/, "versionCode " + Number(process.env.VCODE));
+            g = g.replace(/versionName\s+"[^"]+"/, "versionName \"" + esc(process.env.VNAME) + "\"");
+
+            const signingBlock = [
+              "signingConfigs {",
+              "    release {",
+              "        storeFile file(\"mozhde-release.jks\")",
+              "        storePassword \"" + esc(process.env.KS_PASS) + "\"",
+              "        keyAlias \"" + esc(process.env.ALIAS) + "\"",
+              "        keyPassword \"" + esc(process.env.KEY_PASS) + "\"",
+              "    }",
+              "}"
+            ].join("\n");
+
+            if (!g.includes("signingConfigs {")) {
+              g = g.replace(/android\s*\{/, "android {\n" + signingBlock + "\n");
             }
-            `;
-            g = g.replace(/buildTypes\s*\{/, signing + "\nbuildTypes {");
+
             g = g.replace(
-              /release\s*\{([\s\S]*?)\}/,
-              "release {$1\n                signingConfig signingConfigs.release\n            }"
+              /(buildTypes\s*\{[\s\S]*?release\s*\{)([\s\S]*?)(\n\s*\})/,
+              (match, head, body, tail) => {
+                if (body.includes("signingConfig signingConfigs.release")) return match;
+                return head + "\n            signingConfig signingConfigs.release" + body + tail;
+              }
             );
+
             fs.writeFileSync(p, g);
           '
 
