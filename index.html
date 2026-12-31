@@ -204,26 +204,26 @@ h1 span{background:linear-gradient(135deg,var(--wn),var(--gd));-webkit-backgroun
 .filter:hover{border-color:var(--gd);color:var(--wn)}
 .filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
 .product{
   background:rgba(255,255,255,.95);border:1px solid var(--ln);border-radius:22px;
-  overflow:hidden;transition:transform .35s,border-color .3s,box-shadow .3s;box-shadow:var(--sh-sm);
+  overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;box-shadow:var(--sh-sm);
   display:flex;flex-direction:column;position:relative;
 }
 .product.premium{
   background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,rgba(229,195,138,.75),rgba(168,46,67,.42)) border-box;
   border:1.5px solid transparent;
 }
-.product:hover{border-color:var(--gd);box-shadow:var(--sh);transform:translateY(-6px)}
+.product:hover{border-color:var(--gd);box-shadow:var(--sh);transform:translateY(-5px)}
 .product-img{
-  height:clamp(155px,18vw,200px);position:relative;overflow:hidden;cursor:pointer;
+  height:clamp(165px,19vw,210px);position:relative;overflow:hidden;cursor:pointer;
   background:linear-gradient(110deg,#efe6db 8%,#f9f3eb 18%,#efe6db 33%);
   background-size:200% 100%;animation:shimmer 1.6s linear infinite;
 }
 .product-img.loaded{animation:none;background:#f3ece3}
 @keyframes shimmer{to{background-position-x:-200%}}
-.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s,opacity .35s}
-.product:hover .product-img img{transform:scale(1.08)}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s}
+.product:hover .product-img img{transform:scale(1.07)}
 .product-img::after{
   content:"\f1b2  نمای سه‌بعدی";font-family:"Font Awesome 6 Free","Vazirmatn",sans-serif;font-weight:900;
   position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#fff;opacity:0;transition:opacity .3s;
@@ -249,16 +249,36 @@ h1 span{background:linear-gradient(135deg,var(--wn),var(--gd));-webkit-backgroun
 .add:hover{background:linear-gradient(135deg,var(--wn),var(--wl));color:#fff}
 .add:disabled{opacity:.45;cursor:not-allowed;background:var(--el);color:var(--mt);border-color:var(--ln)}
 
+.more-wrap{margin-top:22px;text-align:center}
+.more-btn{
+  background:rgba(255,255,255,.95);border:1.5px solid var(--gd);color:var(--ink);
+  border-radius:16px;padding:12px 24px;font-size:13px;font-weight:800;
+  display:inline-flex;align-items:center;gap:10px;box-shadow:var(--sh-sm);transition:all .25s;
+}
+.more-btn:hover{background:linear-gradient(135deg,#2c1419,#4a1c26);color:var(--gl);transform:translateY(-2px)}
+.more-btn i{transition:transform .3s}
+.more-btn.open i{transform:rotate(180deg)}
+.more-panel{
+  margin-top:18px;
+  background:rgba(255,255,255,.65);border:1px dashed rgba(194,149,82,.55);
+  border-radius:24px;padding:18px;backdrop-filter:blur(8px);
+}
+.more-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;font-weight:800;color:var(--wn)}
+
 .showcase-3d{max-width:1240px;margin:0 auto clamp(36px,5.5vw,58px);padding:0 clamp(12px,2vw,22px)}
 .showcase-3d .section-head{justify-content:center;text-align:center}
 .sc-viewport{display:flex;gap:14px;overflow-x:auto;padding:12px 18px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;cursor:grab;user-select:none}
-.sc-item{flex:0 0 clamp(175px,22vw,226px);scroll-snap-align:center;background:rgba(255,255,255,.95);border:1px solid var(--ln);border-radius:20px;padding:14px;text-align:center;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .3s,border-color .3s}
+.sc-item{flex:0 0 clamp(175px,22vw,226px);scroll-snap-align:center;background:rgba(255,255,255,.95);border:1px solid var(--ln);border-radius:20px;padding:14px;text-align:center;cursor:pointer;box-shadow:var(--sh-sm);transition:transform .3s,border-color .3s;position:relative}
 .sc-item:hover{transform:translateY(-5px);border-color:var(--gd)}
 .sc-img{width:100%;height:110px;border-radius:14px;overflow:hidden;margin-bottom:10px;background:var(--el)}
 .sc-img img{width:100%;height:100%;object-fit:cover}
 .sc-item h4{font-size:13px;font-weight:800;margin-bottom:3px}
 .sc-item p{font-size:10.5px;color:var(--mt)}
-.sc-item .sc-price{font-size:12.5px;color:var(--wn);font-weight:800;margin-top:6px;display:block}
+.sc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+.sc-price{font-size:12px;color:var(--wn);font-weight:800}
+.sc-add{width:30px;height:30px;border-radius:9px;background:rgba(168,46,67,.1);color:var(--wn);display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.sc-add:hover:not(:disabled){background:var(--wn);color:#fff}
+.sc-add:disabled{opacity:.4;cursor:not-allowed}
 .sc-nav{display:flex;justify-content:center;gap:10px;margin-top:6px}
 .sc-nav button{width:40px;height:40px;border-radius:50%;background:var(--sf);border:1px solid var(--ln);color:var(--wn);display:grid;place-items:center}
 
@@ -281,9 +301,7 @@ footer a:hover{color:var(--wn)}
 .drawer-head h3 i,.drawer-head h2 i{color:var(--wn)}
 .close{background:var(--el);border-radius:10px;width:36px;height:36px;font-size:16px;display:grid;place-items:center}
 .close:hover{background:var(--wn);color:#fff}
-.ship-meter{
-  background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:11.5px;color:var(--mt);
-}
+.ship-meter{background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:11.5px;color:var(--mt)}
 .ship-meter b{color:var(--wn)}
 .ship-track{height:6px;border-radius:999px;background:var(--ln);overflow:hidden;margin-top:7px}
 .ship-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--wn),var(--gd));transition:width .35s ease}
@@ -304,10 +322,7 @@ footer a:hover{color:var(--wn)}
 .field label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;margin-bottom:6px}
 .field label i{color:var(--wn)}
 .field input{width:100%;padding:11px 13px;border:1px solid var(--ln);border-radius:11px;outline:none;background:var(--bg);font-size:13px}
-.receipt-card{
-  background:linear-gradient(180deg,rgba(248,243,236,.95),rgba(255,255,255,.95));
-  border:1.5px dashed var(--gd);border-radius:18px;padding:14px;margin:12px 0;
-}
+.receipt-card{background:linear-gradient(180deg,rgba(248,243,236,.95),rgba(255,255,255,.95));border:1.5px dashed var(--gd);border-radius:18px;padding:14px;margin:12px 0}
 .receipt-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed var(--gd);font-size:12px;font-weight:800;color:var(--wn)}
 .order-preview{font-size:12px;line-height:1.9;white-space:pre-wrap;max-height:220px;overflow:auto}
 .eita-btn{background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;border-radius:12px;padding:13px 16px;font-weight:800;font-size:13px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -320,11 +335,7 @@ footer a:hover{color:var(--wn)}
 .viewer-head h2{font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
 .viewer-head h2 i{color:var(--wn)}
 .viewer-body{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:14px}
-.viewer-stage{
-  height:clamp(280px,44vw,460px);position:relative;border-radius:22px;
-  background:radial-gradient(circle at 50% 35%,#ffffff 0%,#f4ebe1 58%,#dfd0c0 100%);
-  overflow:hidden;border:1px solid var(--ln);touch-action:none;user-select:none;transition:background .35s;
-}
+.viewer-stage{height:clamp(280px,44vw,460px);position:relative;border-radius:22px;background:radial-gradient(circle at 50% 35%,#ffffff 0%,#f4ebe1 58%,#dfd0c0 100%);overflow:hidden;border:1px solid var(--ln);touch-action:none;user-select:none;transition:background .35s}
 .viewer-stage.theme-warm{background:radial-gradient(circle at 50% 30%,#6e2636 0%,#3a161f 62%,#240d13 100%)}
 .viewer-stage.theme-dark{background:radial-gradient(circle at 50% 30%,#2d2926 0%,#181513 65%,#0d0b0a 100%)}
 .viewer-stage canvas{display:block;width:100% !important;height:100% !important;outline:none}
@@ -373,7 +384,7 @@ footer a:hover{color:var(--wn)}
 .reveal.in{opacity:1;transform:none}
 
 @media(max-width:1024px){
-  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
   .categories{grid-template-columns:repeat(3,minmax(0,1fr))}
   .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .viewer-body{grid-template-columns:1fr}
@@ -382,7 +393,6 @@ footer a:hover{color:var(--wn)}
 @media(max-width:760px){
   .navlinks{display:none}
   .search{order:3;flex-basis:100%}
-  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
   .trust{grid-template-columns:1fr}
   .footer-inner{grid-template-columns:1fr}
 }
@@ -411,7 +421,7 @@ footer a:hover{color:var(--wn)}
       <a href="#home">خانه</a>
       <a href="#how-to-buy">طریقه خرید</a>
       <a href="#categories">دسته‌بندی‌ها</a>
-      <a href="#products">محصولات</a>
+      <a href="#products">پیشنهادی</a>
       <a href="#showcase">ویترین</a>
     </div>
     <div class="search">
@@ -433,7 +443,7 @@ footer a:hover{color:var(--wn)}
         <h1>طعم خوب زندگی<br>با <span>Mozhde FOOD</span></h1>
         <p>مجموعه‌ای از محصولات پروتئینی باکیفیت شامل سوسیس، کالباس، همبرگر و ناگت؛ با نمای سه‌بعدی تعاملی و ثبت سفارش سریع و مستقیم از طریق ایتا.</p>
         <div class="hero-actions">
-          <a class="primary-btn" href="#products"><i class="fas fa-store"></i> مشاهده و خرید محصولات</a>
+          <a class="primary-btn" href="#products"><i class="fas fa-store"></i> مشاهده محصولات پیشنهادی</a>
           <a class="outline-btn" href="#how-to-buy"><i class="fas fa-circle-question"></i> طریقه خرید</a>
         </div>
       </div>
@@ -463,7 +473,7 @@ footer a:hover{color:var(--wn)}
       <div><h2><i class="fas fa-layer-group"></i> دسته‌بندی محصولات</h2><p>برای فیلتر سریع، روی دسته‌بندی موردنظر بزنید.</p></div>
     </div>
     <div class="categories" id="categoryList">
-      <button class="category active" data-category="همه"><span class="emoji"><i class="fas fa-star"></i></span><b>همه محصولات</b></button>
+      <button class="category active" data-category="همه"><span class="emoji"><i class="fas fa-star"></i></span><b>پیشنهادی‌ها</b></button>
       <button class="category" data-category="سوسیس"><span class="emoji"><i class="fas fa-hotdog"></i></span><b>سوسیس</b></button>
       <button class="category" data-category="کالباس و ژامبون"><span class="emoji"><i class="fas fa-bacon"></i></span><b>کالباس و ژامبون</b></button>
       <button class="category" data-category="همبرگر"><span class="emoji"><i class="fas fa-hamburger"></i></span><b>همبرگر</b></button>
@@ -472,9 +482,9 @@ footer a:hover{color:var(--wn)}
     </div>
   </section>
 
-  <section class="section reveal" id="products">
+  <section class="section" id="products">
     <div class="section-head">
-      <div><h2><i class="fas fa-store"></i> محصولات فروشگاه</h2><p>روی تصویر هر محصول بزنید تا نمای سه‌بعدی استودیویی آن باز شود.</p></div>
+      <div><h2 id="productsTitle"><i class="fas fa-crown"></i> منتخب پیشنهادی</h2><p id="productsSubtitle">۶ محصول برگزیده با لود سریع؛ بقیه محصولات را در منوی کشویی پایین ببینید.</p></div>
       <div class="filters">
         <button class="filter active" data-sort="default"><i class="fas fa-star"></i> پیشنهادی</button>
         <button class="filter" data-sort="low"><i class="fas fa-arrow-down"></i> ارزان‌ترین</button>
@@ -483,11 +493,25 @@ footer a:hover{color:var(--wn)}
       </div>
     </div>
     <div class="products" id="productGrid"></div>
+
+    <div class="more-wrap" id="moreWrap">
+      <button class="more-btn" id="toggleMoreBtn" type="button" aria-expanded="false">
+        <span id="moreBtnText">مشاهده بقیه محصولات (کشویی)</span>
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="more-panel" id="morePanel" hidden>
+        <div class="more-head">
+          <span><i class="fas fa-boxes-stacked"></i> سایر محصولات فروشگاه</span>
+          <span id="moreCountLabel"></span>
+        </div>
+        <div class="products" id="moreGrid"></div>
+      </div>
+    </div>
   </section>
 
   <section class="showcase-3d reveal" id="showcase">
     <div class="section-head">
-      <div><h2><i class="fas fa-cube"></i> ویترین سریع محصولات</h2><p>ورق بزنید و برای مشاهده جزئیات و نمای سه‌بعدی کلیک کنید.</p></div>
+      <div><h2><i class="fas fa-cube"></i> ویترین سریع محصولات</h2><p>ورق بزنید، با + سریع به سبد اضافه کنید یا برای نمای سه‌بعدی کلیک کنید.</p></div>
     </div>
     <div class="sc-viewport" id="scViewport"></div>
     <div class="sc-nav">
@@ -518,7 +542,7 @@ footer a:hover{color:var(--wn)}
     </div>
     <div>
       <h3>دسترسی سریع</h3>
-      <p><a href="#home">صفحه اصلی</a><br><a href="#how-to-buy">طریقه خرید</a><br><a href="#products">فروشگاه</a><br><a href="#showcase">ویترین</a></p>
+      <p><a href="#home">صفحه اصلی</a><br><a href="#how-to-buy">طریقه خرید</a><br><a href="#products">پیشنهادی</a><br><a href="#showcase">ویترین</a></p>
     </div>
     <div>
       <h3>ارتباط با ما</h3>
@@ -638,6 +662,7 @@ const EITA_ID = "Mozhde_L";
 const FREE_SHIP_TARGET = 500000;
 const CART_KEY = "mozhde_cart_v1";
 const FORM_KEY = "mozhde_form_v1";
+const FEATURED_IDS = [1, 2, 4, 8, 20, 21];
 
 const $=id=>document.getElementById(id);
 const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
@@ -654,10 +679,10 @@ footerEita.href="https://eitaa.com/"+EITA_ID;
   const ctx=canvas.getContext("2d");
   let dpr=1;
   const pointer={x:-999,y:-999,tx:-999,ty:-999};
-  const count=Math.min(40,Math.max(16,Math.floor(window.innerWidth/42)));
+  const count=Math.min(36,Math.max(14,Math.floor(window.innerWidth/46)));
   const dots=Array.from({length:count},(_,i)=>({
     x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
-    r:1.4+Math.random()*3,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+    r:1.4+Math.random()*3,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,
     phase:Math.random()*Math.PI*2,gold:i%3!==0
   }));
   function resize(){
@@ -713,7 +738,7 @@ const products=[
   {id:21,name:"ژامبون بوقلمون",category:"کالباس و ژامبون",price:305000,stock:12,unit:"۵۰۰ گرم",desc:"ژامبون بوقلمون کم‌چرب و پروتئینی",tag:"ویژه",img:"21.png",meat:90,fat:5,other:5,protein:21,cal:175,composition:["گوشت بوقلمون ۹۰٪","چربی ۵٪","ادویه طبیعی","نمک دریا"],store:"۰ تا ۴ درجه",prod:"۱۴۰۵/۰۹/۲۷",exp:"۱۴۰۵/۱۲/۲۵"}
 ];
 
-let cart={}, selectedCategory="همه", sortMode="default", onlyInStock=false, lastOrderText="";
+let cart={}, selectedCategory="همه", sortMode="default", onlyInStock=false, moreOpen=false, lastOrderText="";
 
 try{
   const savedCart=JSON.parse(localStorage.getItem(CART_KEY)||"{}");
@@ -729,27 +754,13 @@ function toast(msg, icon="fa-check-circle"){
   el._t=setTimeout(()=>el.classList.remove("show"),2600);
 }
 
-function renderShowcase(){
-  const vp=$("scViewport");
-  vp.innerHTML=products.map(p=>`
-    <div class="sc-item" data-pid="${p.id}">
-      <div class="sc-img"><img src="${p.img}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${SVG_FALLBACK}'"></div>
-      <h4>${escapeHtml(p.name)}</h4>
-      <p>${escapeHtml(p.unit)}</p>
-      <span class="sc-price">${toman(p.price)}</span>
-    </div>`).join("");
-  vp.addEventListener("click",e=>{const it=e.target.closest(".sc-item");if(it)openViewer(Number(it.dataset.pid))});
-}
-
-let productCards={};
-function buildProductsDOM(){
-  const grid=$("productGrid");const frag=document.createDocumentFragment();productCards={};
-  products.forEach(p=>{
-    const el=document.createElement("article");
-    el.className="product"+((p.tag==="پرفروش"||p.tag==="ویژه")?" premium":"");
-    el.innerHTML=`
+function makeCardHTML(p, eager=false){
+  const premium=(p.tag==="پرفروش"||p.tag==="ویژه")?" premium":"";
+  const loadingAttr=eager?'loading="eager" fetchpriority="high" decoding="sync"':'loading="lazy" decoding="async"';
+  return `
+    <article class="product${premium}">
       <div class="product-img" onclick="openViewer(${p.id})">
-        <img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy" onload="this.parentElement.classList.add('loaded')" onerror="this.onerror=null;this.src='${SVG_FALLBACK}';this.parentElement.classList.add('loaded')">
+        <img src="${p.img}" alt="${escapeHtml(p.name)}" ${loadingAttr} onload="this.parentElement.classList.add('loaded')" onerror="this.onerror=null;this.src='${SVG_FALLBACK}';this.parentElement.classList.add('loaded')">
         ${p.tag?`<span class="tag"><i class="fas fa-fire"></i> ${escapeHtml(p.tag)}</span>`:""}
         <span class="stock-pill ${p.stock>0?'in':'out'}"><i class="fas ${p.stock>0?'fa-snowflake':'fa-ban'}"></i> ${p.stock>0?'موجود':'ناموجود'}</span>
       </div>
@@ -760,26 +771,62 @@ function buildProductsDOM(){
           <div><div class="price">${toman(p.price)}</div><div class="unit">${escapeHtml(p.unit)}</div></div>
           <button class="add" ${p.stock<=0?"disabled":""} onclick="addToCart(${p.id})">${p.stock>0?'<i class="fas fa-cart-plus"></i> افزودن':'ناموجود'}</button>
         </div>
-      </div>`;
-    frag.appendChild(el);productCards[p.id]=el;
-  });
-  const em=document.createElement("div");em.className="empty";em.id="emptyState";em.style.gridColumn="1/-1";em.style.display="none";
-  em.innerHTML='<i class="fas fa-search"></i>محصولی با این مشخصات پیدا نشد.';frag.appendChild(em);
-  grid.innerHTML="";grid.appendChild(frag);
+      </div>
+    </article>`;
 }
 
-function applyFilter(){
-  const q=$("searchInput").value.trim(), grid=$("productGrid");
-  const sorted=products.slice().sort((a,b)=>sortMode==="low"?a.price-b.price:sortMode==="high"?b.price-a.price:a.id-b.id);
-  sorted.forEach(p=>grid.appendChild(productCards[p.id]));
-  const em=$("emptyState");if(em)grid.appendChild(em);
-  let visible=0;
-  products.forEach(p=>{
-    const el=productCards[p.id];
-    const match=(selectedCategory==="همه"||p.category===selectedCategory)&&p.name.includes(q)&&(!onlyInStock||p.stock>0);
-    el.style.display=match?"":"none";if(match)visible++;
+function renderProducts(){
+  const q=$("searchInput").value.trim().toLowerCase();
+  const isDefaultView=(selectedCategory==="همه" && !q && !onlyInStock && sortMode==="default");
+
+  const sortFn=(a,b)=>sortMode==="low"?a.price-b.price:sortMode==="high"?b.price-a.price:a.id-b.id;
+
+  if(isDefaultView){
+    const featured=FEATURED_IDS.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+    const rest=products.filter(p=>!FEATURED_IDS.includes(p.id));
+    $("productsTitle").innerHTML='<i class="fas fa-crown"></i> منتخب پیشنهادی';
+    $("productsSubtitle").textContent="۶ محصول برگزیده با لود سریع؛ بقیه محصولات در منوی کشویی پایین قرار گرفته‌اند.";
+    $("productGrid").innerHTML=featured.map(p=>makeCardHTML(p,true)).join("");
+    $("moreWrap").hidden=false;
+    $("moreCountLabel").textContent=fa(rest.length)+" محصول";
+    $("moreBtnText").textContent=moreOpen?"بستن منوی سایر محصولات":`مشاهده بقیه محصولات (${fa(rest.length)} مورد)`;
+    $("moreGrid").innerHTML=rest.map(p=>makeCardHTML(p,false)).join("");
+    return;
+  }
+
+  const filtered=products.filter(p=>{
+    const catOk=(selectedCategory==="همه"||p.category===selectedCategory);
+    const qOk=!q||p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q);
+    const stOk=!onlyInStock||p.stock>0;
+    return catOk&&qOk&&stOk;
+  }).sort(sortFn);
+
+  $("productsTitle").innerHTML='<i class="fas fa-store"></i> '+(selectedCategory==="همه"?"نتایج فیلتر شده":selectedCategory);
+  $("productsSubtitle").textContent=fa(filtered.length)+" محصول مطابق انتخاب شما";
+  $("moreWrap").hidden=true;
+  $("productGrid").innerHTML=filtered.length
+    ? filtered.map(p=>makeCardHTML(p,true)).join("")
+    : '<div class="empty" style="grid-column:1/-1"><i class="fas fa-search"></i>محصولی با این مشخصات پیدا نشد.</div>';
+}
+
+function renderShowcase(){
+  const vp=$("scViewport");
+  vp.innerHTML=products.map(p=>`
+    <div class="sc-item" data-pid="${p.id}">
+      <div class="sc-img"><img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${SVG_FALLBACK}'"></div>
+      <h4>${escapeHtml(p.name)}</h4>
+      <p>${escapeHtml(p.unit)}</p>
+      <div class="sc-foot">
+        <span class="sc-price">${toman(p.price)}</span>
+        <button class="sc-add" type="button" ${p.stock<=0?"disabled":""} data-add="${p.id}" title="افزودن سریع"><i class="fas fa-plus"></i></button>
+      </div>
+    </div>`).join("");
+  vp.addEventListener("click",e=>{
+    const addBtn=e.target.closest("[data-add]");
+    if(addBtn){e.stopPropagation();addToCart(Number(addBtn.dataset.add));return}
+    const it=e.target.closest(".sc-item");
+    if(it)openViewer(Number(it.dataset.pid));
   });
-  if(em)em.style.display=visible?"none":"";
 }
 
 function addToCart(id){
@@ -972,16 +1019,25 @@ $("categoryList").addEventListener("click",e=>{
   const b=e.target.closest("[data-category]");if(!b)return;
   selectedCategory=b.dataset.category;
   document.querySelectorAll(".category[data-category]").forEach(x=>x.classList.toggle("active",x===b));
-  applyFilter();
+  renderProducts();
   $("products").scrollIntoView({behavior:"smooth",block:"start"});
 });
 document.querySelectorAll("[data-sort]").forEach(b=>b.addEventListener("click",()=>{
-  sortMode=b.dataset.sort;document.querySelectorAll("[data-sort]").forEach(x=>x.classList.toggle("active",x===b));applyFilter();
+  sortMode=b.dataset.sort;document.querySelectorAll("[data-sort]").forEach(x=>x.classList.toggle("active",x===b));renderProducts();
 }));
 $("onlyStockBtn").addEventListener("click",e=>{
-  onlyInStock=!onlyInStock;e.currentTarget.classList.toggle("active",onlyInStock);applyFilter();
+  onlyInStock=!onlyInStock;e.currentTarget.classList.toggle("active",onlyInStock);renderProducts();
 });
-$("searchInput").addEventListener("input",applyFilter);
+$("searchInput").addEventListener("input",renderProducts);
+
+$("toggleMoreBtn").addEventListener("click",()=>{
+  moreOpen=!moreOpen;
+  const btn=$("toggleMoreBtn"), panel=$("morePanel");
+  btn.classList.toggle("open",moreOpen);
+  btn.setAttribute("aria-expanded",String(moreOpen));
+  panel.hidden=!moreOpen;
+  renderProducts();
+});
 
 const overlay=$("cartOverlay"), modal=$("checkoutModal");
 $("openCart").onclick=()=>overlay.classList.add("show");
@@ -1027,7 +1083,7 @@ window.addEventListener("scroll",()=>{
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.1});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
-renderShowcase();buildProductsDOM();applyFilter();renderCart();
+renderShowcase();renderProducts();renderCart();
 </script>
 </body>
 </html>
