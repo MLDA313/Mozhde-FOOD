@@ -37,6 +37,36 @@ body{
   position:relative;
   font-variant-numeric:tabular-nums;
 }
+body.loading-lock{overflow:hidden}
+
+/* پری‌لودر هوشمند با لوگو */
+#preloader{
+  position:fixed;inset:0;z-index:200;
+  background:radial-gradient(circle at 50% 38%,#fffaf3 0%,#f4eadf 62%,#eadbc8 100%);
+  display:grid;place-items:center;padding:24px;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+#preloader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.pre-card{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;max-width:280px;width:100%}
+.pre-logo-wrap{
+  width:112px;height:112px;border-radius:50%;padding:6px;position:relative;
+  background:linear-gradient(135deg,rgba(194,149,82,.55),rgba(168,46,67,.35));
+  box-shadow:0 18px 42px rgba(44,20,25,.16);
+  animation:prePulse 2s ease-in-out infinite;
+}
+.pre-logo-wrap::before{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:2px dashed rgba(194,149,82,.55);
+  animation:spin 9s linear infinite;
+}
+.pre-logo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#fbf7f1}
+@keyframes prePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.pre-title{font-weight:900;font-size:18px;background:linear-gradient(135deg,var(--wn),var(--gd));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pre-sub{font-size:11.5px;color:var(--mt)}
+.pre-bar{width:100%;height:6px;border-radius:999px;background:rgba(194,149,82,.22);overflow:hidden}
+.pre-fill{height:100%;width:12%;border-radius:999px;background:linear-gradient(90deg,var(--wn),var(--gd),var(--gl));transition:width .25s ease}
+.pre-pct{font-size:11px;font-weight:800;color:var(--wn)}
+
 body::before{
   content:"";position:fixed;inset:0;z-index:-4;
   background:
@@ -63,7 +93,7 @@ body::before{
   animation:gridDrift 42s linear infinite;
 }
 @keyframes gridDrift{0%{background-position:0 0,0 0}100%{background-position:136px 136px,136px 136px}}
-@media (prefers-reduced-motion:reduce){.aurora,.bg-grid{animation:none}#bgCanvas{display:none}}
+@media (prefers-reduced-motion:reduce){.aurora,.bg-grid,.pre-logo-wrap,.pre-logo-wrap::before{animation:none}#bgCanvas{display:none}}
 img,canvas,svg{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
@@ -416,7 +446,19 @@ footer a:hover{color:var(--wn)}
 }
 </style>
 </head>
-<body>
+<body class="loading-lock">
+<div id="preloader" aria-live="polite">
+  <div class="pre-card">
+    <div class="pre-logo-wrap">
+      <img src="logo.png" alt="لوگوی Mozhde FOOD" onerror="this.remove();this.parentElement.innerHTML='<div style=\'width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,#a82e43,#c29552);display:grid;place-items:center;color:#fff;font-size:36px\'><i class=\'fas fa-crown\'></i></div>'">
+    </div>
+    <div class="pre-title">Mozhde FOOD</div>
+    <div class="pre-sub">در حال آماده‌سازی ویترین تازه...</div>
+    <div class="pre-bar"><div class="pre-fill" id="preFill"></div></div>
+    <div class="pre-pct" id="prePct">۱۲٪</div>
+  </div>
+</div>
+
 <canvas id="bgCanvas" aria-hidden="true"></canvas>
 <div class="bg-auroras" aria-hidden="true">
   <span class="aurora a1"></span><span class="aurora a2"></span><span class="aurora a3"></span>
@@ -681,6 +723,7 @@ const FREE_SHIP_TARGET = 500000;
 const CART_KEY = "mozhde_cart_v2";
 const FORM_KEY = "mozhde_form_v1";
 const FEATURED_IDS = [1, 2, 4, 8, 20, 21];
+const PRELOADER_THRESHOLD = 0.45; // به محض لود ۴۵٪ عکس‌های کلیدی، پری‌لودر بسته می‌شود
 
 const $=id=>document.getElementById(id);
 const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
@@ -797,6 +840,48 @@ function toast(msg, icon="fa-check-circle"){
   el._t=setTimeout(()=>el.classList.remove("show"),2600);
 }
 
+/* کنترل پری‌لودر هوشمند (خروج در ۴۵٪ یا سقف ۱.۴ ثانیه) */
+(function initPreloader(){
+  const pre=$("preloader"), fill=$("preFill"), pctEl=$("prePct");
+  if(!pre)return;
+  const assets=["logo.png","hero.png",...FEATURED_IDS.map(id=>{const p=products.find(x=>x.id===id);return p?p.img:null}).filter(Boolean)];
+  let settled=0, done=false, visualPct=12;
+
+  function finish(){
+    if(done)return;
+    done=true;
+    visualPct=Math.max(visualPct,100);
+    fill.style.width="100%";
+    pctEl.textContent=fa(100)+"٪";
+    setTimeout(()=>{
+      pre.classList.add("hide");
+      document.body.classList.remove("loading-lock");
+      setTimeout(()=>pre.remove(),520);
+    },140);
+  }
+  function tick(){
+    if(done)return;
+    const ratio=settled/assets.length;
+    const target=Math.min(100,Math.max(visualPct,Math.round(12+(ratio/PRELOADER_THRESHOLD)*88)));
+    visualPct=target;
+    fill.style.width=visualPct+"%";
+    pctEl.textContent=fa(visualPct)+"٪";
+    if(ratio>=PRELOADER_THRESHOLD)finish();
+  }
+  assets.forEach(src=>{
+    const img=new Image();
+    img.onload=img.onerror=()=>{settled++;tick()};
+    img.src=src;
+  });
+  const timer=setInterval(()=>{
+    if(done){clearInterval(timer);return}
+    visualPct=Math.min(96,visualPct+7);
+    fill.style.width=visualPct+"%";
+    pctEl.textContent=fa(visualPct)+"٪";
+  },180);
+  setTimeout(()=>{clearInterval(timer);finish()},1400);
+})();
+
 function makeCardHTML(p, eager=false){
   const mode=weightChoice[p.id]||"std";
   const v=getVariant(p,mode);
@@ -912,7 +997,7 @@ window.changeQty=changeQty;
 function sanitizeCartForCheckout(){
   const issues=[];
   Object.keys(cart).forEach(key=>{
-    const [id,mode]=key.split(":");
+    const [id]=key.split(":");
     const p=products.find(x=>x.id===Number(id));
     if(!p||p.stock<=0){issues.push(`«${p?p.name:'محصول'}» ناموجود بود و از سبد حذف شد.`);delete cart[key]}
   });
